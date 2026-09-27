@@ -1,0 +1,17 @@
+{
+  "description": "TimTim: bij de start van elke sessie het profiel van de cursist en de actieve conda-environment meegeven",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/scripts/session-start.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

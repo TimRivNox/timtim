@@ -1,0 +1,14 @@
+{
+  "name": "syntra",
+  "description": "Plugins voor de opleiding Data Scientist bij Syntra",
+  "owner": {
+    "name": "Tim (RivNox)"
+  },
+  "plugins": [
+    {
+      "name": "timtim",
+      "source": "./plugins/timtim",
+      "description": "TimTim: je studiecoach in Claude Code. Legt uit wat hij doet, geeft prompttips en kent de opleiding."
+    }
+  ]
+}
