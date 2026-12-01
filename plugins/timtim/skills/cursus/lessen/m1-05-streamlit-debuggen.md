@@ -15,13 +15,31 @@ Je leert een architectuur voor data die te groot is om zomaar in een app te lade
 Daarnaast: stacktraces zelf lezen, apps herkennen die zonder foutmelding toch fout zijn, en AI-tests
 kritisch bekijken: *"wat test dit niet?"* Het noemerprobleem komt terug: tel je per halte of per trein?
 
+Git loopt door de hele les: de app staat vanaf de eerste prompt in een git-repo, elke werkende stap is een
+commit, een grote verbouwing probeer je op een branch, en bij het debuggen controleer je met `git diff`
+wat de AI echt veranderde.
+
 Werkmap: een nieuwe map `avond5-treinen/`, als eigen git-repo, met de map `data/` van de les erin.
+`data/` blijft buiten git (de CSV is groter dan de 100 MB die GitHub toelaat).
 
 ## Kernbegrippen
 
 **Waarom Streamlit?** Python-tools voor een UI, van weinig tot veel vrijheid (en complexiteit): Gradio
 (ML-demo), **Streamlit** (data-apps en dashboards in puur Python), Dash (meer controle, callbacks),
-Django (volledige webapp). Bij een dashboard-tool (Power BI, Tableau) zit het werk tussen databank en
+NiceGUI (event-gedreven: geen rerun, vrije lay-out), Django (volledige webapp). Elke tool ruilt gemak in
+voor controle:
+- *Gradio:* een functie wordt in een paar regels een UI, deellink met `share=True`, gratis hosting op
+  Hugging Face Spaces; maar gemaakt voor ML-demo's, een eigen lay-out vraagt `Blocks`.
+- *Streamlit:* script van boven naar onder, geen callbacks, veel data-widgets, gratis Community Cloud; maar
+  het hele script herloopt bij elke klik, dus state en caching moet je leren beheren.
+- *Dash:* veel controle over interactie, sterk bij Plotly (Flask, React, Plotly.js, MIT); maar meer code
+  (lay-out en callbacks apart), authenticatie en schaling zitten in het betaalde Dash Enterprise.
+- *NiceGUI:* geen rerun, state per tab of gebruiker, pandas/Plotly/AgGrid, ingebouwde pytest-tests (MIT);
+  maar kleiner ecosysteem, niet op Community Cloud (eigen hosting), schalen vraagt sticky sessions.
+- *Django:* alles ingebouwd (gebruikers, databank, formulieren); maar veel meer softwarewerk en geen
+  dashboard-widgets.
+
+Bij een dashboard-tool (Power BI, Tableau) zit het werk tussen databank en
 scherm kant-en-klaar; bij Streamlit bouw je die tussenlaag zelf, en zie en controleer je elke stap.
 
 **Het rerun-model** Bij elke klik draait Streamlit je hele script opnieuw, van boven naar onder.
@@ -58,15 +76,24 @@ bibliotheken over.
 **Stille fout** Geen rode foutmelding betekent niet: geen fout. De gevaarlijkste fouten geven gewoon een
 getal, een verkeerd getal.
 
+**Commit (bewaarpunt)** Een commit is een bewaarpunt van je map: je kan altijd terug, en je ziet wat de AI
+veranderde (`git diff`). Eén stap die werkt = één commit; de boodschap zegt wat en waarom, het
+beslissingslogboek zegt waarom, de commit zegt wanneer. Commit enkel wat je gezien hebt.
+
+**Branch** Een eigen tijdlijn naast `main`. Wat je daar doet, raakt je werkende app niet. Werkt het:
+samenvoegen met `main`. Mislukt het: de branch weggooien.
+
 **Test / pytest** Code die controleert of je andere code klopt. Groen = geslaagd, rood = er klopt iets
 niet. Groene tests bewijzen enkel dat getest werd wat getest werd.
 
 ## Wat je in de les doet
 
-1. **Waarom Streamlit, en hoe Streamlit denkt:** de teller die niet telt, het rerun-model, state en caching.
-2. **Doel, data en voorbereiding** (stap 0–3), live voorgebouwd, jij bouwt mee met Claude Code.
-3. **Overzicht, inzoomen, inzicht, twee apps** (stap 4–8).
-4. **Stukke apps** in duo's + rode vlaggen structureel vermijden (fix-agent).
+1. **Waarom Streamlit, en hoe Streamlit denkt:** vijf pakketten met voor- en nadelen, de teller die niet
+   telt, het rerun-model, state en caching.
+2. **Afspraken, doel, data en voorbereiding:** eerst de structuurprompt (skelet, packages, git-repo), dan het
+   doel en stap 0–3, live voorgebouwd, jij bouwt mee met Claude Code. Na elke werkende stap een commit.
+3. **Overzicht, inzoomen, inzicht, twee apps** (stap 4–8); stap 7 op een branch.
+4. **Stukke apps** in duo's + `git diff` als controle op de fix + rode vlaggen structureel vermijden (fix-agent).
 5. **Tests:** dezelfde stappen, automatisch nagekeken.
 6. **Afsluiting:** checklist, doorkijk naar meerdere maanden.
 
@@ -77,6 +104,18 @@ gewone taal, rijen erin en eruit, een controle (groen/rood) en een uitklapvak "W
 Aanhaken als je achterop raakt: in `referentie-app/` start je de referentieversie met `streamlit run app.py`.
 
 ## Opdrachten
+
+### Opdracht: skelet, packages en git-repo (structuurprompt)
+- **Wat:** geef Claude als eerste prompt van de bouw de structuurprompt: één `app.py` met aparte functies,
+  een korte `requirements.txt`, een nieuw package altijd eerst vragen, `data/` en geheimen buiten git,
+  `git init` met een eerste commit, en een `README.md` en `CLAUDE.md`. Nog geen dataverwerking.
+- **Klaar als:** de map bevat `app.py`, `requirements.txt` (start: `streamlit`, `pandas`), `.gitignore` (met
+  `data/`, `.env`, `__pycache__/`, `.venv/`), `README.md`, `CLAUDE.md`, en `git log --oneline` toont de
+  commit "Skelet van de app" op branch `main`.
+- **Hint 1:** de branch heet `main`; heb je `master`, pas dan de commando's aan.
+- **Hint 2:** `pyarrow` (Parquet, stap 2) komt later binnen via de afspraak "vraag eerst": kijk hoe Claude
+  het voorstelt en zeg bewust ja.
+- **Veelgemaakte fouten:** `data/` niet in `.gitignore` zetten; iets committen wat je niet zag.
 
 ### Opdracht: bouw de treinen-app stap voor stap (stap 0–8)
 - **Wat:** één `app.py` met twee sub-apps ("Stap voor stap" en "Gebruikersapp"), gebouwd met de prompts
@@ -89,8 +128,13 @@ Aanhaken als je achterop raakt: in `referentie-app/` start je de referentieversi
 - **Hint 3:** vergelijk je trechter met de controlegetallen. Na "binnenlands" hoort 1 959 711 rijen over te
   blijven. Houd je er 1 989 096 over, dan filterde je enkel op operator en zitten ICE en INT (onder
   "SNCB/NMBS") er nog in.
+- **Hint 4 (git):** commit na elke stap die werkt en groen is (`git status`, `git diff --stat`, `git add .`,
+  `git commit -m "..."`, `git log --oneline`), of laat Claude het doen met de commitprompt. Stap 7 (twee
+  sub-apps) doe je op een branch `twee-apps`: werkt het, dan `git switch main` + `git merge twee-apps`;
+  mislukt het, dan `git switch main` + `git branch -D twee-apps`.
 - **Veelgemaakte fouten:** gemiddelden bewaren in plaats van sommen; lege aankomsten vullen met 0;
-  `@st.cache_data` op een functie die de datum niet als parameter krijgt; de volledige CSV bij elke klik inlezen.
+  `@st.cache_data` op een functie die de datum niet als parameter krijgt; de volledige CSV bij elke klik inlezen;
+  committen zonder het verschil gezien te hebben.
 
 ### Opdracht: zes stukke apps (duo's, ±40')
 - **Wat:** in `stukke-apps/` zitten zes apps (A tot F) in één app met knoppen. Elke app start netjes; ergens
@@ -105,6 +149,7 @@ Aanhaken als je achterop raakt: in `referentie-app/` start je de referentieversi
 - Hint 1: begin onderaan de stacktrace. Wat zegt het fouttype over *lege* waarden?
 - Hint 2: werkt de knop bij een andere halte wel? Waarom zou Leuven anders zijn dan Beernem?
 - Hint 3: bij de eerste halte van een rit is er geen aankomst. Wat doe je met die rijen, en zeg je hoeveel het er zijn?
+- Git-controle: bekijk na de fix `git diff`. Staat er `fillna(0)` in? Dan is het een rode vlag.
 - Valkuil: `fillna(0)` laat de fout verdwijnen, maar verandert de stiptheid (van 85 % naar 90 % in Leuven).
 
 **B · Gisteren** (stacktrace)
@@ -122,6 +167,9 @@ Aanhaken als je achterop raakt: in `referentie-app/` start je de referentieversi
 - Hint 1: typ eens een treinnummer dat niet bestaat. Wat zegt de onderste regel?
 - Hint 2: welke regel in `apps/d_datum.py` vraagt de *laatste* rij van een tabel?
 - Hint 3: vertrouw nooit wat een gebruiker intypt. Wat moet er gebeuren als er geen rijen gevonden zijn?
+- Extra (voor wie snel klaar is): D heeft nog een tweede, verborgen fout. Kies voor trein 1515 eerst een
+  andere datum en kijk of de vertraging mee verandert. De gecachete functie krijgt enkel `treinnr` als
+  parameter; alles waar het resultaat van afhangt (ook de datum) moet een parameter zijn.
 
 **E · Vertrekbord** (geen stacktrace)
 - Hint 1: kijk naar de volgorde na sorteren. Waar staan de treinen van 5 tot 9 u?
@@ -143,6 +191,7 @@ Aanhaken als je achterop raakt: in `referentie-app/` start je de referentieversi
 - **Hint 1:** lees beide bestanden na: staan de tools en de regels er zoals je vroeg?
 - **Hint 2:** `tools` = wat hij mag. Geen `Write` (geen nieuwe bestanden), geen `Bash` (geen commando's).
 - **Hint 3:** nieuwe agent niet zichtbaar? Herstart Claude Code als `.claude/agents/` net werd aangemaakt.
+- **Hint 4:** de fix-agent heeft geen `Bash`, dus committen doe jij, na het bekijken van `git diff`.
 - **Veelgemaakte fouten:** enkel de regels in `CLAUDE.md` zetten. Een regel kan de AI vergeten; een tool die hij niet heeft, kan hij niet gebruiken.
 
 ### Opdracht: tests per stap
@@ -163,6 +212,18 @@ streamlit run teller_goed.py
 streamlit run naieve_app.py
 ```
 Stukke apps (in `stukke-apps/`) en referentie-app (in `referentie-app/`): `streamlit run app.py`
+
+**Structuurprompt** (eerste prompt van de bouw: skelet, packages en git-repo)
+```text
+We bouwen in deze map een Streamlit-app en houden die netjes gestructureerd. Afspraken:
+1. Eén `app.py` voor de interface; de logica in aparte, benoemde functies.
+2. Een `requirements.txt` met enkel wat de app importeert, met versienummers (start: `streamlit`, `pandas`).
+3. Een nieuw package? Vraag het EERST aan mij, met reden en alternatief. Installeer niets zonder mijn OK.
+4. Data in `data/`, geheimen in `.env`. Zet `data/`, `.env`, `__pycache__/` en `.venv/` in `.gitignore`.
+5. Maak er een git-repo van (`git init`, branch `main`) en doe een eerste commit "Skelet van de app". Commit daarna elke stap die werkt, met een duidelijke boodschap, en nooit zonder dat ik de wijziging zag.
+6. Een korte `README.md` en een `CLAUDE.md` met deze afspraken.
+Maak nu enkel dit skelet, nog geen dataverwerking.
+```
 
 **Het doel**
 ```text
@@ -185,6 +246,19 @@ Stap 0: voeg in app.py een sectie "Stap 0 — Verkennen" toe. Lees de CSV in met
 ```text
 Stap 1: voeg een sectie "Stap 1 — Opkuisen" toe. Zet DATDEP (bv. 01SEP2025) en de geplande tijden om naar echte datums, voeg uur en weekdag toe, hou enkel binnenlandse treinen over en voeg een kolom stipt toe: aankomst met minder dan 360 seconden vertraging, leeg als er geen aankomst is. Toon een trechter-tabel: rijen na elke deelstap en waarom rijen wegvielen.
 ```
+**Git: een commit per stap** (na elke stap die werkt en groen is)
+```powershell
+git status
+git diff --stat
+git add .
+git commit -m "Stap 1: opkuisen met trechter"
+git log --oneline
+```
+Of laat Claude het doen:
+```text
+Commit de wijzigingen van stap 1. Toon me eerst `git status` en `git diff --stat` en leg in één zin uit wat er veranderd is. Schrijf een commitboodschap die zegt wat en waarom, en commit pas na mijn akkoord.
+```
+
 **De code achter elke stap**
 ```text
 Voeg onder elke stap in app.py een uitklapvak "Waar staat dit in de code?" toe. Toon daarin voor elke functie die deze stap uitvoert: de naam, de regelnummers in app.py, één zin uitleg, en de code zelf (haal ze op met inspect.getsource, zodat ze altijd klopt met het bestand).
@@ -213,6 +287,20 @@ Stap 5: voeg een sectie "Stap 5 — Inzoomen" toe. Kies een datum en een trein, 
 ```text
 Stap 6: voeg een sectie "Stap 6 — Inzicht" toe met één zin conclusie voor de gekozen rit: de vertraging op de eindhalte, stipt of niet, en tussen welke haltes de meeste vertraging bijkwam. Voeg een kanttekening toe: hoe vaak was deze trein stipt over de hele maand?
 ```
+**Stap 7 op een branch** (grote verbouwing: probeer eerst, behoud `main`)
+```powershell
+git switch -c twee-apps
+git commit -am "Stap 7: twee sub-apps"
+git switch main
+git merge twee-apps
+```
+Mislukt het? Gooi de branch weg (`-D` wist de branch ook als hij niet samengevoegd is):
+```powershell
+git switch main
+git branch -D twee-apps
+```
+Let op: `git commit -am` neemt enkel al gevolgde bestanden mee (hier `app.py`).
+
 **Stap 7 · Twee apps in één**
 ```text
 Stap 7: splits app.py in twee sub-apps met st.navigation (knoppen bovenaan). "Stap voor stap": alles wat we tot nu toe bouwden, met de uitleg, de controles, de code en het beslissingslogboek. "Gebruikersapp": voor iemand die enkel het antwoord wil, zonder technische details. Hou alles in app.py en maak van elke sub-app een functie.
@@ -233,6 +321,21 @@ Als ik op [knop] klik, verwacht ik [X], maar ik krijg [Y / deze fout: ...]. Ik d
 ```
 Plak een stacktrace altijd volledig mee, niet enkel de laatste regel.
 
+**Met git zie je wat de AI echt veranderde** (eenmalig in de map `stukke-apps/`, vóór de fix):
+```powershell
+git init; git add .; git commit -m "Stukke apps: beginsituatie"
+```
+Na de fix:
+```powershell
+git diff --stat
+git diff
+git commit -am "Fix app A: lege aankomsten"
+git restore apps/a_minuten.py
+```
+`git diff --stat`: welke bestanden, hoeveel regels. `git diff`: regel per regel (- weg, + erbij). Goed? Dan
+`git commit -am`. Niet goed? `git restore apps/a_minuten.py` draait dat ene bestand terug. Voorbeeld van een
+rode vlag in het diff: `fillna(0)` bij `DELAY_ARR`.
+
 **Fix-agent + `CLAUDE.md`**
 ```text
 Maak in deze repo een subagent .claude/agents/fix-agent.md die precies één bug oplost. Geef hem enkel de tools Read, Grep, Glob en Edit (geen Write, geen Bash). Hij legt eerst de oorzaak uit en wacht op mijn akkoord, gebruikt nooit try/except: pass, nooit fillna of dropna zonder te melden hoeveel rijen het raakt, zet de cache niet uit en past enkel het bestand met de fout aan. Voeg dezelfde regels toe als sectie "Debuggen" in CLAUDE.md. Toon me beide bestanden voor je ze opslaat.
@@ -241,7 +344,7 @@ Oproepen: `@agent-fix-agent` + de bugprompt.
 
 **AI laten zichzelf controleren** (`CLAUDE.md`)
 ```text
-Zet in CLAUDE.md: "Draai na elke wijziging pytest en toon het resultaat. Is er iets rood, stop dan en leg uit waarom." Schrijf bij elke bug eerst een test die de fout toont, en pas daarna de fix.
+Zet in CLAUDE.md: "Draai na elke wijziging pytest en toon het resultaat. Is er iets rood, stop dan en leg uit waarom." Schrijf bij elke bug eerst een test die de fout toont, en pas daarna de fix. Commit pas als alle tests groen zijn.
 ```
 **Tests per stap**
 ```text
@@ -298,6 +401,16 @@ beetje afwijkt.
 **Analogie voor caching**
 `cache_data` is een fotokopie van een boek: iedereen krijgt een eigen exemplaar. `cache_resource` is het
 ene boek in de bibliotheek: wie erin schrijft, verandert het voor iedereen.
+
+**Checklist: een data-app die je kan uitleggen** (afsluiting)
+- Heb je eerst het doel bepaald, en enkel de data verwerkt die daarvoor nodig is?
+- Kan je voor elk getal in één klik de code vinden die het maakte?
+- Staat elke keuze in je beslissingslogboek, met de reden?
+- Heb je de stacktrace zelf gelezen, vóór je de AI vroeg?
+- Kijken je tests automatisch dezelfde stappen na als jij in de app?
+- Staat elke werkende stap als commit in git, en heb je een grote verbouwing op een branch geprobeerd?
+
+Deze structuur is het vertrekpunt voor je eigen project in de bouwavonden.
 
 **Van één maand naar meerdere (doorkijk)**
 Eén Parquet per maand in een map (`data/maand=2025-09/`, ...); aggregaten per maand achter elkaar geplakt

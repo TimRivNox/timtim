@@ -4,11 +4,11 @@ Alle begrippen uit het cursusplan (modules 1–4) en de uitgewerkte lessen, alfa
 
 ---
 
-**Aannamelog** (M2)
-Een tabel met al je aannames, met vijf kolommen: aanname · waarom denken we dit? · hoe checken we het? · wat als ze fout is? · status. Zo maak je fouten goedkoop: je ziet ze vroeg.
-
 **Aanname / bron / gemeten** (M2)
 Drie labels voor elk getal. *Gemeten*: uit de eigen data. *Bron*: uit een externe publicatie, met link. *Aanname*: een inschatting, en zo behandel je het ook.
+
+**Aannamelog** (M2)
+Een tabel met al je aannames, met vijf kolommen: aanname · waarom denken we dit? · hoe checken we het? · wat als ze fout is? · status. Zo maak je fouten goedkoop: je ziet ze vroeg.
 
 **Abstractie** (M1)
 Weglaten wat er voor jouw vraag niet toe doet, zoals een metrokaart enkel de haltes en lijnen toont. Bij data: enkel de kolommen kiezen die je nodig hebt.
@@ -18,6 +18,9 @@ Mensen gebruiken een tool echt, in hun dagelijks werk. Adoptiedrempels ontdek je
 
 **Advocaat van de duivel** (M2)
 Een rol waarin je (of een AI) bewust de zwakste punten van een voorstel zoekt. Een taalmodel is standaard vriendelijk, dus je moet er expliciet om vragen.
+
+**Afweging tussen drie dingen** (M2)
+Wachtrij, kost en complexiteit: geen oplossing wint op alle drie.
 
 **Agent** (M1)
 Een AI die niet één antwoord geeft, maar in een lus werkt: plannen, een actie uitvoeren, het resultaat bekijken en bijsturen, tot de taak klaar is. Claude Code is een agent.
@@ -43,6 +46,9 @@ Namen en herleidbare info vervangen vóór je data of tekst deelt of aan een AI-
 **API** (M1, M4)
 Een manier waarop programma's met elkaar praten: je vraagt data op via een webadres met parameters. Let op kosten per oproep, en zet sleutels nooit in je code.
 
+**ARINC-scan** (M2)
+De boarding-pass-scan aan de ingang van de screening; dat is de data van de luchthaven-case.
+
 **Auth (authenticatie)** (M4)
 Bewijzen wie je bent bij een API, meestal met een sleutel of token.
 
@@ -58,11 +64,17 @@ Drie vragen in volgorde: kan je het oplossen zonder data (proces, afspraak, comm
 **Beslissingslogboek** (alle modules)
 Je notities van welke AI-voorstellen je verwierp of aanpaste, en waarom. Het terugkerende instrument van elk project en de basis voor elk no-AI gesprek.
 
+**Bibliotheek** (M2)
+Map met alle bronnen over een proces, waar Claude een index van maakt.
+
 **Binair zoeken** (M1)
 Zoeken door telkens de helft weg te gooien, zoals bij het raadspel "vroeger of later?". In een gesorteerde lijst van 5 268 elementen vind je zo iets in 13 stappen.
 
 **Branch** (M1)
 Een aparte ontwikkellijn in git, zodat je een wijziging kan maken zonder de hoofdversie aan te raken. Later voeg je ze samen (merge).
+
+**Bronneninventaris** (M2)
+Tabel met per bron: systeem, eigenaar, granulariteit, frequentie en persoonsgegevens.
 
 **Business Understanding** (M2)
 De eerste fase van CRISP-DM: begrijpen welk probleem je oplost, voor wie, en wanneer het project geslaagd is. De fase die het vaakst wordt overgeslagen.
@@ -76,11 +88,14 @@ Een resultaat bewaren zodat de computer het niet elke keer opnieuw moet berekene
 **Capaciteitsdriehoek** (M2)
 Capaciteit, eenvoud en levering: je kan er maar twee tegelijk hebben. Voorbeeld uit de brouwerij: weinig tanks + eenvoudige planning → je mist leveringen.
 
+**Claude Code** (M1)
+De AI coding agent die je in deze opleiding gebruikt, in de terminal of in VS Code. Start hem pas nadat je `conda activate syntra-ds` deed.
+
 **CLAUDE.md** (M1)
 Een bestand in je projectmap met afspraken die Claude Code bij elke sessie opnieuw leest. Zo geef je een repo "geheugen en spelregels".
 
-**Claude Code** (M1)
-De AI coding agent die je in deze opleiding gebruikt, in de terminal of in VS Code. Start hem pas nadat je `conda activate syntra-ds` deed.
+**COALESCE** (M2)
+SQL-functie die NULL vervangt door een waarde.
 
 **Commit** (M1)
 Een momentopname van je bestanden in git, met een korte beschrijving. Commits zijn checkpoints waar jij of een agent naar kan teruggaan.
@@ -108,6 +123,9 @@ Een systeem om klantgegevens en contacten bij te houden. Veel volume en veel per
 
 **Custom command** (M1)
 Een zelfgemaakt slash command in Claude Code: een vaste prompt die je met een korte naam oproept.
+
+**Cycle time** (M2)
+De tijd tussen twee scans van dezelfde verpakking, inclusief de onzichtbare wachttijd in stock.
 
 **Dashboard** (M1, M3)
 Een overzicht van de belangrijkste cijfers en grafieken voor iemand die er een beslissing mee neemt. Een dashboard dat niemand opent, is een klassiek faalpatroon.
@@ -151,8 +169,17 @@ Het bestand dat beschrijft welke pakketten in een conda-environment horen. De cu
 **ERP** (M2)
 Het bedrijfsbrede systeem voor bestellingen, voorraad, productie en rapportering (bv. SAP). Data is er vaak al geaggregeerd, bv. per maand.
 
+**ETL** (M2)
+Job die de analytische database vult uit het operationele systeem.
+
 **Excel-export** (M2)
 Excel is een uitvoerformaat, geen bron. Bij een volgende export kunnen kolomnaam, scheidingsteken of decimaalteken veranderen.
+
+**Explain-back** (M2)
+Je legt in eigen woorden uit waarom het resultaat klopt.
+
+**Extrapoleren** (M2)
+Voorspellen buiten het bereik van de trainingsdata. Machine learning doet dat slecht, een fysisch model wel.
 
 **Fan-out** (M2, SQL)
 Na een join heb je meer rijen dan verwacht, omdat één rij aan meerdere rijen gekoppeld werd. Sommen en tellingen worden dan te groot.
@@ -181,6 +208,9 @@ Herkennen wanneer een bron persoonsgegevens bevat, ook als de tabel technisch li
 **Git** (M1)
 Een systeem voor versiebeheer: het houdt elke versie van je bestanden bij. Basiscommando's: `init`, `add`, `commit`, `push`, `pull`.
 
+**git diff** (M1)
+Toont regel per regel wat de AI veranderde.
+
 **GitHub** (M1)
 Een website waar je git-repo's online bewaart en deelt. Streamlit Community Cloud haalt je app daar op.
 
@@ -189,6 +219,9 @@ Zodra een cijfer een doel wordt, meet het niet meer goed. Daarom geef je elke KP
 
 **Granulariteit** (M1, M2)
 Hoe fijn één rij in je data is: per meting, per lot, per dag, per maand. Hoe granulairder, hoe meer je zelf kan uitrekenen, en hoe meer werk.
+
+**Groepsdossier** (M2)
+Gesprekslog, stakeholders, voorstel en logboek van je groep, bijgehouden in git.
 
 **Hooks** (M1)
 In Claude Code: commando's die automatisch draaien op vaste momenten in een sessie.
@@ -205,11 +238,17 @@ Een tool rechtstreeks koppelen aan een bedrijfssysteem zoals een ERP, in plaats 
 **Interviewtrechter** (M2)
 De opbouw van een goed interview: intro → hoe ziet je week eruit → de laatste keer dat het misliep → wat het kostte → "wie moet ik nog spreken?".
 
+**Join** (M2, SQL)
+Twee tabellen koppelen via een gemeenschappelijke kolom, bv. bestellingen aan klanten.
+
 **JSON** (M4)
 Een tekstformaat voor gestructureerde data, veel gebruikt door API's.
 
-**Join** (M2, SQL)
-Twee tabellen koppelen via een gemeenschappelijke kolom, bv. bestellingen aan klanten.
+**Kampioen** (M2)
+Een gebruiker die meebouwt en later de tool beheert, ontstaan uit een persoonlijke band.
+
+**Knapsack** (M2)
+Een OR-probleem met beslissing, doel en beperking, zoals zendingen in een wagen van 24 ton laden.
 
 **KPI (key performance indicator)** (M2)
 Een getal waarop iemand een beslissing neemt, met een doel. De test: wie verandert wat als dit getal morgen slechter is? Kies KPI's op drie lagen: model, operationeel, business.
@@ -226,6 +265,9 @@ Bijhouden wat een programma of pipeline deed, wanneer, en wat er misliep.
 **Machine learning (ML)** (M2)
 Een model dat een patroon leert uit veel historische voorbeelden en het herkent in nieuwe gevallen. Het voorspelt enkel betrouwbaar binnen wat het al gezien heeft.
 
+**Marketplace / plugin** (M1)
+De bron (`syntra`) waaruit je de plugin `timtim` installeert met `claude plugin marketplace add`.
+
 **MCP (Model Context Protocol)** (M1)
 Een standaard om een agent te koppelen aan externe diensten en data, zoals je mailbox of een kaartendienst. Een MCP-server geeft de agent extra tools.
 
@@ -236,7 +278,7 @@ De middelste waarde als je alles sorteert. Minder gevoelig voor uitschieters dan
 Wat een waarde betekent: nominaal (categorieën zonder volgorde), ordinaal (met volgorde) of interval/ratio (getallen om mee te rekenen). Het bepaalt wat je mag berekenen en welke grafiek past.
 
 **Mendelow-raster** (M2)
-Een 2 × 2-raster met macht en belang. De vier strategieën: nauw betrekken, tevreden houden, informeren, opvolgen.
+Een 2 × 2-raster met invloed op het project (niet meer "macht") en belang bij het resultaat. De vier strategieën: nauw betrekken, tevreden houden, informeren, opvolgen.
 
 **Merge conflict** (M1)
 Git kan twee wijzigingen niet automatisch samenvoegen, omdat ze dezelfde regel aanpassen. Jij (of de agent, met jouw goedkeuring) kiest welke versie blijft.
@@ -256,6 +298,9 @@ Een simulatie die een scenario heel vaak doorrekent met willekeurige variatie, o
 **Multi-agent / squads** (M1)
 Meerdere agents met elk een vaste rol, bv. een plan-agent, code-agents en een review-agent. Nuttig bij complexe software; bij analyses is een korte lus met één agent en een mens die goedkeurt meestal beter.
 
+**NiceGUI** (M1)
+Event-gedreven Python-UI-pakket zonder rerun, een alternatief voor Streamlit.
+
 **No-AI gesprek** (alle modules)
 Het evaluatiemoment aan het einde van elke module: zonder AI-hulp uitleggen en verdedigen wat je gebouwd hebt en waarom.
 
@@ -266,7 +311,7 @@ Een aantal zegt weinig zonder "ten opzichte van wat?". Minder crashes betekent n
 De SQL-term voor een ontbrekende waarde. NULL is geen 0 en telt in veel berekeningen niet mee.
 
 **Offering pattern** (M2)
-In de luchthaven-case: het model dat voorspelt welk deel van de passagiers van een vlucht in elk blok van 10 minuten vóór vertrek aan de screening komt.
+In de luchthaven-case: het model dat voorspelt welk deel van de passagiers van een vlucht in elk blok van 10 minuten vóór vertrek aan de screening komt, per segment × gate-zone × vertrekuur, in een oude en een nieuwe versie.
 
 **Open data** (M2)
 Publiek beschikbare datasets. Vaak geen eigenaar die je kan bellen en geen vast update-ritme, wel een bron die je moet vermelden.
@@ -289,6 +334,9 @@ Een compact en snel bestandsformaat voor tabellen, dat ook de datatypes bewaart.
 **Patroonherkenning** (M1)
 Gelijkenissen zien en in categorieën indelen, bv. crash-oorzaken uit vrije tekst. De categorieën zijn een keuze die je vastlegt.
 
+**Permissiemodus (Shift+Tab)** (M1)
+Live schakelaar voor hoeveel vrijheid de agent heeft: Manual, Accept edits, Plan of Auto.
+
 **Permissions** (M1)
 In Claude Code: wat de agent zelfstandig mag doen en waarvoor hij toestemming moet vragen.
 
@@ -301,8 +349,17 @@ Een korte, overtuigende presentatie van je voorstel, bv. voor een (fictief) dire
 **PLC / SCADA** (M2, M4)
 De computers die machines sturen en meten. Ze leveren veel technische meetpunten ("tags"), vaak om de paar minuten een meting.
 
+**Poortwachter** (M2)
+IT of data-eigenaar die beslist of het kan draaien en wie het onderhoudt.
+
 **ppm** (M2)
 Deeltjes per miljoen: een eenheid voor kleine concentraties, bv. zuurstof in gas.
+
+**Pre-alignment** (M2)
+Elke deelnemer vooraf apart spreken, zodat niemand in de gezamenlijke meeting verrast wordt.
+
+**Primary key / foreign key** (M2)
+Het nummer van een rij, en een verwijzing naar dat nummer in een andere tabel.
 
 **Probleemboom** (M2)
 Een tekening met het kernprobleem als stam, de oorzaken als wortels (in lagen) en de gevolgen als kruin. Er staan geen oplossingen in.
@@ -337,11 +394,14 @@ Met dezelfde input krijgt iemand anders (of jij later) hetzelfde resultaat.
 **requirements.txt** (M1)
 Een lijst van de pakketten die één app nodig heeft. Streamlit Community Cloud gebruikt ze om je app online te installeren.
 
+**Rerun (Streamlit)** (M1)
+Bij elke klik voert Streamlit je script opnieuw van boven naar onder uit. Wat moet blijven bestaan, bewaar je bewust.
+
 **REST** (M4)
 Een veelgebruikte stijl van web-API's: je vraagt gegevens op via webadressen.
 
-**Rerun (Streamlit)** (M1)
-Bij elke klik voert Streamlit je script opnieuw van boven naar onder uit. Wat moet blijven bestaan, bewaar je bewust.
+**Rubric** (M1)
+Beoordelingsblad met 5 criteria, elk gescoord van 0 tot 4.
 
 **Scheduling** (M4)
 Een script of pipeline automatisch laten draaien op vaste momenten.
@@ -351,6 +411,9 @@ Wat je wél en vooral wat je níet doet in een project, en waar het systeem stop
 
 **Scraping** (M4)
 Data automatisch van webpagina's halen. Vraag altijd eerst of het mag.
+
+**Second brain** (M2)
+Markdown-bestanden over mensen en projecten die je aan Claude meegeeft.
 
 **Secrets** (M1, M4)
 Sleutels en wachtwoorden. Nooit in je code of op GitHub; in Streamlit bv. in `.streamlit/secrets.toml`.
@@ -382,8 +445,14 @@ Iedereen die beslist, gebruikt, betaalt of iets verliest als het project lukt. V
 **stakeholders.md** (M2)
 Een bestand in je projectmap met je stakeholderkaart. Je kan het aan Claude meegeven als context voor een volgende interviewgids of mail.
 
+**SteerCo** (M2)
+Vast overleg van beslissers dat het project bijstuurt.
+
 **Step7** (M2, M4)
 De Siemens-software waarmee PLC's geprogrammeerd worden, bv. in de brouwerij-case.
+
+**Sterschema** (M2)
+Eén feit-tabel omringd door dimensietabellen.
 
 **Streamlit** (M1)
 Een Python-bibliotheek om snel een web-app of dashboard te bouwen. Streamlit Community Cloud zet zo'n app online vanuit een GitHub-repo.
@@ -409,11 +478,17 @@ Na hoeveel jaar een investering terugverdiend is: kost gedeeld door waarde per j
 **Test** (M1)
 Code die automatisch nagaat of een stap doet wat hij moet doen. Een juist getal bewijst niet dat je methode juist is.
 
+**Ticket** (M2)
+Eén gesprek van 4 minuten met één persoon, één per groep per ronde (klantproject).
+
 **Tidy data** (M3)
 Een nette tabelvorm: elke kolom één variabele, elke rij één waarneming, elke cel één waarde.
 
 **Tijdreeks** (M4)
 Metingen die in de tijd geordend zijn, bv. PLC-data per 10 minuten.
+
+**TimTim** (M1)
+Studiecoach-plugin voor Claude Code die uitlegt wat hij doet en de opleiding kent.
 
 **Transcript** (M2)
 De uitgeschreven tekst van een gesprek. Controleer elk citaat dat een AI eruit haalt.
@@ -424,8 +499,17 @@ Code die binnenkomende data controleert tegen afspraken en de pipeline stillegt 
 **Virtual environment (venv)** (M1)
 De standaardmanier van Python om een aparte omgeving per project te maken. In software-ontwikkeling gebruikelijk; in deze cursus werk je met een gedeelde conda-environment.
 
+**Voorstel** (M2)
+Een keuze (analyse, demo, workflow of automatisatieplan) op één pagina.
+
 **VS Code** (M1)
 De code-editor van de opleiding, met ingebouwde terminal.
 
 **Waardeboom** (M2)
 Waarde per jaar = verbetering × volume × prijs per eenheid, verder opgesplitst tot elk blad een getal is dat je kan checken. Reken met drie scenario's.
+
+**winget** (M1)
+De pakketbeheerder van Windows, waarmee je onder meer git installeert.
+
+**Zes soorten mensen** (M2)
+Sponsor, budgethouder, bouwer, bedreigde planners, kampioen en poortwachter: wie er rond een project staat.

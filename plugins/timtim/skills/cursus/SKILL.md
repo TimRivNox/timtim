@@ -18,8 +18,8 @@ Vraag van de cursist: `$ARGUMENTS`
 3. Bij hulp bij een **opdracht**: gebruik de hints-ladder uit het lesbestand. Begin met hint 1
    (een duwtje). Ga pas naar hint 2 of 3 als de cursist er zelf om vraagt of vastzit. Vraagt de
    cursist expliciet om het te bouwen: dat mag (AI-contract), maar leg het dan uit.
-4. Bij **nog niet uitgewerkte lessen** (overzichtsbestanden): zeg dat de inhoud nog kan
-   veranderen.
+4. Bij **nog niet uitgewerkte lessen** (overzichtsbestanden) of lessen met een noot bovenaan
+   (bv. `m2-03-kpi-baseline.md`): zeg dat de inhoud nog kan veranderen.
 5. Datums in de planning zijn **onder voorbehoud**; de volgorde van de lessen kan schuiven.
 
 ## Bestanden
@@ -36,7 +36,12 @@ Vraag van de cursist: `$ARGUMENTS`
 | `lessen/m2-01-probleemboom.md` | M2 · les 1 — Waarom data-projecten mislukken, de probleemboom |
 | `lessen/m2-02-stakeholders.md` | M2 · les 2 — Stakeholders en interviewtechniek |
 | `lessen/m2-03-kpi-baseline.md` | M2 · les 3 — KPI's, baseline, waarde in euro's, scope en aannames |
-| `lessen/m2-04-08-overzicht.md` | M2 · les 4–8 — data en bronnen, SQL, businesscase, pitch (nog niet uitgewerkt) |
+| `lessen/m2-04-soorten-data.md` | M2 · les 4 — Soorten data en bronnen, granulariteit, eerste GDPR-reflex |
+| `lessen/m2-05-sql-1.md` | M2 · les 5 — SQL 1: lezen uit een database (Infrabel-open-data, DB Browser, AI-assisted) |
+| `lessen/m2-06-sql-2.md` | M2 · les 6 — SQL 2: joins, aggregaties en de drie valkuilen |
+| `lessen/m2-07-businesscase.md` | M2 · les 7 — Businesscase uit je eigen werkcontext, AI als sparringpartner |
+| `lessen/m2-08-overzicht.md` | M2 · les 8 — Pitch en no-AI verdediging (nog niet uitgewerkt) |
+| `lessen/m1-evaluatie-rubrics.md` | Rubrics, quotering en no-AI gesprek (evaluatie M1/M2) |
 | `lessen/m3-overzicht.md` | M3 — Explore (nog niet uitgewerkt) |
 | `lessen/m4-overzicht.md` | M4 — Prepare (nog niet uitgewerkt) |
 | `woordenlijst.md` | Alle begrippen van de opleiding, alfabetisch |

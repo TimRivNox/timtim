@@ -5,14 +5,16 @@
 
 In de eerste les stond je app online via een gedeelde aanpak. Nu doe je alles zelf, op je eigen laptop:
 
-1. Setup: VS Code, terminal, conda en Claude Code werkend krijgen.
+1. Setup: VS Code, terminal, conda, git en Claude Code werkend krijgen. De snelle weg: installeer enkel
+   Claude Code en laat hem de rest doen met één setup-prompt.
 2. Een GitHub-account aanmaken.
-3. Samen de Streamlit-app van de eerste les verder uitbouwen, met Claude Code als copiloot.
-4. Git basics: add → commit → push naar GitHub.
-5. Live gaan via Streamlit Community Cloud.
+3. TimTim installeren, je studiecoach-plugin voor Claude Code.
+4. Samen de Streamlit-app van de eerste les verder uitbouwen, met Claude Code als copiloot.
+5. Git basics: add → commit → push naar GitHub.
+6. Live gaan via Streamlit Community Cloud.
 
-Je gaat naar huis met een werkende omgeving, een eigen GitHub-repo met een eerste commit-historiek,
-en een publieke, live Streamlit-app met je eigen URL.
+Je gaat naar huis met een werkende omgeving (VS Code, terminal, syntra-ds, Claude Code en TimTim), een
+eigen GitHub-repo met een eerste commit-historiek, en een publieke, live Streamlit-app met je eigen URL.
 
 ## Kernbegrippen
 
@@ -40,11 +42,24 @@ gedeelde environments.
 
 **syntra-ds**
 De ene gedeelde conda-environment van deze opleiding. Eén keer installeren, en elke app uit de
-lessenreeks draait. Bevat o.a. Python 3.13, streamlit, pandas, numpy, pyarrow, plotly, folium,
-geopandas, pytest en nodejs (voor MCP-servers die via `npx` starten). Kanaal: `defaults`.
+lessenreeks draait. Bevat o.a. Python 3.13, streamlit, pandas, numpy, pyarrow, openpyxl, requests, plotly, matplotlib,
+altair, folium, geopandas, pyproj, pytest, ipykernel, python-dotenv en nodejs (voor MCP-servers die via
+`npx` starten), plus via pip streamlit-folium. Kanaal: `defaults`. Het bestand staat in de
+TimTim-repo (`setup/environment.yml`), zodat je het rechtstreeks via een raw-URL kan installeren.
 
 **Git**
 Versiebeheer: git onthoudt elke stap van je project. Werkmap → staging → repository → remote (GitHub).
+Git zelf installeer je maar één keer (zie de commando's hieronder) en je stelt er je naam en
+e-mailadres in, hetzelfde e-mailadres als je GitHub-account.
+
+**TimTim**
+De studiecoach-plugin voor Claude Code (marketplace `syntra`, plugin `timtim`, publieke repo
+`github.com/TimRivNox/timtim`). TimTim werkt als Claude Code, maar zegt vooraf wat hij gaat doen en legt
+achteraf uit wat er gebeurde, zet aannames op tafel, past zich aan je niveau aan, geeft korte prompttips,
+kent de opleiding en waarschuwt als `syntra-ds` niet actief is. Commando's: `/timtim:profiel`,
+`/timtim:leg-uit`, `/timtim:foutmelding`, `/timtim:prompt-check`, `/timtim:tips uit` of `aan`,
+`/timtim:logboek`, `/timtim:oefen-gesprek`, `/timtim:setup-check`, `/timtim:cursus`, `/timtim:hulp`.
+TimTim doet het werk, jij moet het kunnen uitleggen (no-AI gesprek).
 
 **GitHub**
 Een website die git-repo's online bewaart. Je vaste uitvalsbasis dit jaar, en de bron van je
@@ -60,17 +75,36 @@ stelt voor, jij beslist. De volle diepgang komt in de les over agents.
 
 ## Wat je in de les doet
 
-1. Waarom deze vier tools, en wat een virtual environment is.
-2. De cursus-environment `syntra-ds` installeren (liefst thuis: ±2,6 GB).
-3. PowerShell in VS Code eenmalig conda leren kennen.
-4. De vaste volgorde leren: eerst activeren, dan pas coderen.
-5. GitHub-account aanmaken.
-6. Claude Code: eerste prompt (setup-check).
-7. In de code-editor: de app van de eerste les uitbreiden.
-8. Git: de map onder versiebeheer zetten en pushen naar je eigen repo.
-9. `requirements.txt` nakijken, repo koppelen aan Streamlit Community Cloud.
+1. Waarom deze vier tools.
+2. De snelle weg: enkel Claude Code installeren en de volledige setup-prompt plakken (± 45 minuten,
+   vooral downloads; doe het thuis).
+3. Wat een virtual environment is, en de twee conventies (per project of gedeeld).
+4. De cursus-environment `syntra-ds` installeren (liefst thuis: ±2,6 GB).
+5. PowerShell in VS Code eenmalig conda leren kennen.
+6. De vaste volgorde leren: eerst activeren, dan pas coderen.
+7. Git zelf installeren en jezelf instellen.
+8. GitHub-account aanmaken.
+9. Claude Code: eerste prompt (setup-check).
+10. TimTim installeren, de commando's leren kennen en je profiel invullen.
+11. In de code-editor: de app van de eerste les uitbreiden.
+12. Git: de map onder versiebeheer zetten en pushen naar je eigen repo.
+13. `requirements.txt` nakijken, repo koppelen aan Streamlit Community Cloud.
 
 ## Opdrachten
+
+### Opdracht: installeer Claude Code en laat hem de setup doen (snelle weg)
+- **Wat:** Claude Code installeren, aanmelden en de volledige setup-prompt plakken. Claude controleert je
+  besturingssysteem, toont een plan en wacht op akkoord, en installeert dan git, VS Code (+ Python-extensie),
+  Anaconda, `syntra-ds` en TimTim.
+- **Klaar als:** Claude sluit af met een tabel (onderdeel, versie, in orde?) en zegt wat je zelf nog doet:
+  Claude Code afsluiten, nieuwe terminal, `conda activate syntra-ds`, `claude`, `/timtim:profiel` en
+  `/timtim:setup-check`.
+- **Hint 1:** Claude Code vraagt een Claude-abonnement (Pro of hoger); het gratis plan volstaat niet.
+- **Hint 2:** lees mee bij elke toestemmingsvraag voor je ja zegt: zo leer je wat elke stap doet.
+- **Hint 3:** een net geïnstalleerd programma kent de terminal soms nog niet (PATH): gebruik het volledige
+  pad of open een nieuwe terminal. Vraagt iets om beheerdersrechten, de conda-ToS of een klik van jou?
+  Dan stopt Claude en vraagt het aan jou.
+- **Veelgemaakte fouten:** installeren op de klaswifi (doe het thuis); zonder lezen op alles ja zeggen.
 
 ### Opdracht: installeer en activeer syntra-ds
 - **Wat:** de gedeelde environment aanmaken en activeren, en PowerShell in VS Code conda laten kennen.
@@ -89,6 +123,17 @@ stelt voor, jij beslist. De volle diepgang komt in de les over agents.
     `import pandas` met "An Application Control policy has blocked this file". De cursus gebruikt
     bewust het kanaal `defaults`.
   - Een nieuwe terminal openen en vergeten dat die opnieuw in `(base)` start.
+
+### Opdracht: installeer git en TimTim
+- **Wat:** git installeren en jezelf instellen (handmatig of via Claude Code), en daarna de TimTim-plugin
+  installeren en je profiel invullen.
+- **Klaar als:** `git --version` toont een versie, `claude plugin list` toont `timtim@syntra` als enabled,
+  en `/timtim:profiel` is ingevuld (na `/exit` en opnieuw `claude`).
+- **Hint 1:** na het installeren van git eerst een nieuwe terminal openen, dan pas `git config` doen.
+- **Hint 2:** gebruik bij `git config` hetzelfde e-mailadres als je GitHub-account.
+- **Hint 3:** `winget` niet herkend? Installeer App Installer via de Microsoft Store, of download git van
+  git-scm.com/downloads/win. TimTim bijwerken kan later met `claude plugin update timtim@syntra`.
+- **Veelgemaakte fouten:** vergeten Claude Code te herstarten na de plugin-installatie.
 
 ### Opdracht: setup-check met Claude Code
 - **Wat:** je eerste prompt: laat Claude nagaan of python, git, VS Code en streamlit werken in `syntra-ds`.
@@ -119,6 +164,65 @@ stelt voor, jij beslist. De volle diepgang komt in de les over agents.
   - Een gebruikersnaam op GitHub kiezen die je later niet wil houden (je gebruikt die ook voor je portfolio).
 
 ## Commando's en prompts uit de les
+
+**De snelle weg: Claude Code installeren** (Windows, in PowerShell):
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+macOS/Linux:
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+Daarna een nieuwe terminal, `claude` typen en aanmelden via de browser (Pro-abonnement of hoger).
+
+**Setup-prompt (alles door Claude Code laten doen)**
+```text
+Help me mijn laptop klaarmaken voor de opleiding Data Scientist bij Syntra. Ik ben beginner: leg bij elke stap in 1 à 2 zinnen uit wat je doet en waarom, en toon elk commando vóór je het uitvoert.
+Werkwijze: kijk eerst welk besturingssysteem ik heb en wat al geïnstalleerd is. Toon dan je plan als genummerde lijst en wacht op mijn akkoord. Sla over wat al werkt. Controleer na elke stap of het gelukt is (bv. het versienummer). Loopt iets fout: toon de belangrijkste foutregel, leg uit wat die betekent en stel een oplossing voor.
+De stappen (Windows: met winget; macOS: de standaardmanier):
+1. Git. Vraag mijn naam en het e-mailadres van mijn GitHub-account en stel git config --global user.name en user.email in.
+2. VS Code, met de extensie Python van Microsoft (code --install-extension ms-python.python).
+3. Anaconda, enkel voor mijn gebruiker, in C:\Users\<ik>\anaconda3 (winget install --id Anaconda.Anaconda3 -e --scope user).
+4. Leer PowerShell conda kennen: Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser en daarna conda init powershell (macOS: conda init zsh).
+5. De cursus-environment syntra-ds: conda env create -f https://raw.githubusercontent.com/TimRivNox/timtim/main/setup/environment.yml (± 2,6 GB, 10 à 20 minuten). Enkel kanaal defaults, nooit conda-forge; installeer niets in base.
+6. Mijn studiecoach TimTim: claude plugin marketplace add https://github.com/TimRivNox/timtim.git en claude plugin install timtim@syntra --scope user.
+Let op: een programma dat je net installeerde, kent deze terminal soms nog niet (PATH). Gebruik dan het volledige pad, of voeg de map voor deze sessie toe aan PATH. Vraagt iets om beheerdersrechten, om de Terms of Service van conda, of moet ik zelf iets aanklikken: stop en vraag het mij.
+Sluit af met een tabel (onderdeel, versie, in orde?) en zeg wat ik daarna zelf moet doen: Claude Code afsluiten, een nieuwe terminal openen, conda activate syntra-ds, claude, en dan /timtim:profiel en /timtim:setup-check.
+```
+
+**Git installeren en jezelf instellen** (eenmalig). Windows:
+```powershell
+winget install --id Git.Git -e
+```
+macOS:
+```bash
+xcode-select --install
+```
+Daarna in een nieuwe terminal (zelfde e-mailadres als je GitHub-account):
+```powershell
+git config --global user.name "Voornaam Naam"; git config --global user.email "jij@voorbeeld.be"
+```
+`winget` niet herkend? Installeer App Installer via de Microsoft Store, of download git van
+git-scm.com/downloads/win.
+
+**Git laten installeren door Claude Code**
+```text
+Controleer of git geïnstalleerd is (git --version). Zo niet: installeer het (Windows: winget install --id Git.Git -e · macOS: xcode-select --install) en stel git config --global user.name en user.email in met mijn naam en mijn GitHub-e-mailadres.
+Toon elk commando vóór je het uitvoert.
+```
+
+**TimTim installeren** (prompt in Claude Code)
+```text
+Installeer de TimTim-plugin voor mij. Voer in de terminal deze twee commando's uit en leg bij elk uit wat het doet: claude plugin marketplace add https://github.com/TimRivNox/timtim.git en daarna claude plugin install timtim@syntra --scope user. Controleer met claude plugin list dat timtim@syntra enabled is. Zeg me daarna dat ik Claude Code moet afsluiten met /exit, opnieuw moet starten met claude, en dan /timtim:profiel moet typen.
+```
+Liever zelf in de terminal (identiek op Windows, macOS en Linux):
+```powershell
+claude plugin marketplace add https://github.com/TimRivNox/timtim.git; claude plugin install timtim@syntra --scope user
+```
+Daarna `/exit` → `claude` → `/timtim:profiel`. Bijwerken later:
+```powershell
+claude plugin update timtim@syntra
+```
 
 **Welke Python draai ik nu?**
 ```powershell

@@ -1,5 +1,14 @@
 # M2 Discover · Les 3 — KPI's, baseline en waarde in euro's · scope & aannames
 
+> **NOOT (gecontroleerd op 01/12/2026): dit deck zit nog niet in het huidige cursusmateriaal.** De map `09 kpi & baseline/` (deck, `brouwerij-case/` met apps en `projectfiche.md`) bestaat niet meer in DS1; enkel in oude verwijzingen (o.a. de briefs van `10 soorten data` en `fun-15-minutes/03 modellen`). `09` is nu `09 pitch & evaluatie` (enkel `rubrics.html/.pdf`). De inhoud hieronder is dus onbevestigd en kan sterk veranderen: gebruik ze enkel als achtergrond en beloof cursisten niets (ook de brouwerij-cijfers, apps en prompts-bestanden hieronder zijn niet meer terug te vinden).
+>
+> Wat er wél is (en waar de onderwerpen nu aan bod komen):
+> - Het cursusplan (`01 intro/cursusplan-jaar1.md`) noemt avond 11 nog steeds "Project: KPI's, baseline, waarde in euro's · scope & aannames expliciet maken". Het stakeholders-deck eindigt met de brug "Volgende keer maken we het meetbaar: KPI's, baseline, en wat het waard is in euro's; scope en aannames expliciet maken".
+> - In het stakeholders-klantproject (les 10) zit al een eerste versie: `voorstel.md` vraagt het probleem in één zin met een eerste waarde, afbakening (wat zit er niet in), aannames en risico's met controle, een snel meetbare eerste stap, en kost en opbrengst met een scenario "tegenvallend" (terugverdientijd). `logboek.md` houdt aannames bij die nog niet bevestigd zijn. Het deck laat ook de afweging zien tussen wachtrij (performance), kost en complexiteit.
+> - Het businesscase-deck (zie `m2-07-businesscase.md`) behandelt het probleem in euro's en uren (illustratieve schatting), afbakening, risico's en een eerste stap.
+> - De rubric (`09 pitch & evaluatie`) beoordeelt onder meer "probleemomschrijving: wat is het waard?" en "kwaliteit van de businesscase: afbakening, risico's en een eerste stap".
+> - Er is geen apart materiaal gevonden voor KPI's (drie lagen, tegengewicht), baseline (huidige werking met mensen, simpele regel) of aannamelog.
+
 > Wanneer is dit project geslaagd? Maak pijn meetbaar: kies KPI's, leg de baseline vast, schat de waarde in euro's en schrijf je scope en aannames op.
 
 ## Waar gaat deze les over

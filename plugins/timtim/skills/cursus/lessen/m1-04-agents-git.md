@@ -67,6 +67,19 @@ Een actie die *altijd* gebeurt, gekoppeld aan een moment (bv. vóór of na een t
 In `.claude/settings.json`: `allow` (zonder vragen), `ask` (altijd eerst vragen), `deny` (nooit).
 `settings.json` deel je via git met je team; `settings.local.json` is enkel voor jou.
 
+**Permissiemodi (Shift+Tab)**
+De live tegenhanger van de permissions in `settings.json`: per moment, tijdens het gesprek, in plaats van
+per project. Met Shift+Tab doorloop je de modi: *Manual* (default, vraagt telkens toestemming voor een
+bestand wijzigen of commando uitvoeren) → *Accept edits* (bestandswijzigingen automatisch, risicovollere
+commando's vraagt hij nog) → *Plan* (enkel lezen, zoeken en plannen, er verandert niets) → *Auto* /
+*bypass permissions* (geen vragen meer; afhankelijk van je abonnement en organisatie-instellingen, enkel
+verantwoord in een sandbox).
+
+**Handige sneltoetsen**
+Esc onderbreekt het antwoord · Esc Esc wist de invoer of springt terug naar een eerder checkpoint ·
+Ctrl+B stuurt een lang commando naar de achtergrond · Alt+P wisselt van model · Alt+O zet fast mode
+aan of uit.
+
 **Skill**
 Een benoembaar, herbruikbaar instructiepakket dat de agent zelf oproept wanneer het past. Een map
 `.claude/skills/<naam>/SKILL.md` (+ eventueel scripts, sjablonen). Enkel de korte beschrijving zit altijd
@@ -94,9 +107,11 @@ regel gewijzigd? Dan krijg je een **merge conflict** en kies jij.
 1. Live illustratie: de agent lost een blad uit de decompositieboom ("hoeveel crashes per decennium,
    gecorrigeerd voor militaire vluchten?") zelfstandig op; daarna ontleed je het transcript per tool-call.
 2. Agent-types met verschillende toelatingen, en het datalek-voorbeeld.
-3. Hands-on in je crashes-project: `CLAUDE.md`, command, hook, permissions, skill, agents.
+3. Hands-on in je crashes-project: `CLAUDE.md`, command, hook, permissions (en live met Shift+Tab, plus
+   enkele sneltoetsen), skill, agents.
 4. MCP (OpenStreetMap, Microsoft 365), daarna git: wat, waarom, drie zones, branching, undo-knop.
 5. In duo's: branches en een merge conflict, via de agent.
+6. Afsluiting: de checklist "een repo die een AI-agent kan vertrouwen" (zie hieronder).
 
 ## Opdrachten
 
@@ -118,7 +133,8 @@ regel gewijzigd? Dan krijg je een **merge conflict** en kies jij.
 - **Hint 1:** een command is gewoon een `.md`-bestand in `.claude/commands/`; `$ARGUMENTS` is wat je na
   het commando typt.
 - **Hint 2:** een hook blokkeert met exit code 2 en legt uit via stderr. Test het door Claude te vragen de CSV aan te passen.
-- **Hint 3:** bekijk en wijzig alle toelatingen met `/permissions`.
+- **Hint 3:** bekijk en wijzig alle toelatingen met `/permissions`. Live, tijdens het gesprek, wissel je
+  van permissiemodus met Shift+Tab (Manual → Accept edits → Plan → Auto/bypass).
 - **Veelgemaakte fouten:** vergeten te testen of de hook echt blokkeert; `settings.local.json` en
   `settings.json` door elkaar halen.
 
@@ -323,6 +339,19 @@ Commit 3 = het gaat mis. "Ga terug naar de vorige commit": zonder git moet je da
 **Analogie**
 `CLAUDE.md` is het huisreglement aan de muur. Permissions zijn de sleutels die je wel of niet geeft.
 Git is het fotoalbum waarin je altijd kan terugbladeren.
+
+**Checklist: een repo die een AI-agent kan vertrouwen** (afsluiting)
+- `CLAUDE.md` met de belangrijkste afspraken.
+- Permissions en hooks: wat de agent mag, moet vragen, en nooit mag.
+- Elke agent enkel de toelatingen die hij nodig heeft; een mens tussen lezen en versturen.
+- Git: committen vóór je een agent loslaat, branches zodra er meer schrijvers zijn.
+- Weten wanneer één agent volstaat, en wanneer een team de tokens waard is.
+
+**Verder leren over Claude Code**
+- Programming with Mosh, *Claude Code Tutorial: Build Apps 10x Faster with AI* (YouTube, gratis)
+  (https://www.youtube.com/watch?v=IuyVVtr1uhY)
+- Maximilian Schwarzmüller (Academind), *Claude Code: The Practical Guide* (cursus, betalend)
+  (https://pro.academind.com/p/claude-code-the-practical-guide)
 
 **Meer lezen**
 - HuggingFace Agents Course (https://huggingface.co/learn/agents-course/unit1/agent-steps-and-structure)

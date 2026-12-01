@@ -66,6 +66,8 @@ inspecteerbare stappen, tests en een logboek kan je controleren. Dat is waar het
 - Hebben jullie zelf onderzocht wat de AI-tests **niet** testen, en er iets aan gedaan?
 - Is het beslissingslogboek concreet?
 
+Deze zeven criteria komen uit de projectopdracht van M1. De opleiding heeft ook twee algemene evaluatiebladen (rubrics, vijf criteria van 0 tot 4, totaal op 20); zie `m1-evaluatie-rubrics.md`. Voor M1 zelf bestaat er in het lesmateriaal geen apart rubricblad: vraag bij Tim hoe de quotering van M1 precies verloopt.
+
 ### Opdracht: bereid je no-AI gesprek voor
 - **Wat:** oefen je app uit te leggen zonder AI, vanuit de app zelf.
 - **Klaar als:** je zonder hulp, van boven naar onder, door je app kan lopen en bij elke stap kan zeggen:
@@ -143,7 +145,8 @@ oorspronkelijke plan veranderde.
 
 **Na M1**
 Het beslissingslogboek en het no-AI gesprek komen terug in elke module: M2 eindigt met een pitch en een
-no-AI verdediging, M3 en M4 met een oplevering en een no-AI gesprek.
+no-AI verdediging, M3 en M4 met een oplevering en een no-AI gesprek. De rubrics voor
+de pitch en de verdediging staan in `m1-evaluatie-rubrics.md`.
 
 ## Verdieping (optioneel, thuis)
 
