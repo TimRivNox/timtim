@@ -1,4 +1,4 @@
-# Conda-environment voor alle Streamlit-apps van M1 (Python & AI Coding Foundations).
+# Conda-environment voor alle Streamlit-apps van deze cursus.
 #
 # Aanmaken (eenmalig, in de map waar dit bestand staat):
 #     conda env create -f environment.yml
@@ -34,11 +34,25 @@ dependencies:
   # grafieken
   - plotly
   - matplotlib
+  - seaborn              # voorbeelddata en grafieken (module 2)
   - altair
+  - bokeh
+  # plotnine en datashader (les 2.9) staan hier bewust niet in: je hebt ze enkel nodig om
+  # 2.9 visualisatie/alle_bibliotheken.py zelf te draaien. Dan: pip install plotnine datashader
+
+  # machine learning, netwerken, websites, Excel (module 2 en 3)
+  - scikit-learn
+  - networkx
+  - beautifulsoup4
+  - lxml
+  - xlsxwriter
+  - xlrd                 # oude .xls-bestanden
 
   # kaarten (crashes, verkeersongevallen)
   - folium
   - geopandas
+  - geopy
+  - mapclassify
   - pyproj               # coördinaten omzetten, bv. Lambert 72 -> GPS
 
   # testen & werken in VS Code
@@ -52,3 +66,5 @@ dependencies:
   # niet beschikbaar bij Anaconda; puur Python, dus geen DLL's
   - pip:
       - streamlit-folium
+      - pyvis             # klikbare netwerken
+      - mip                # optimalisatie, voorbeeld bij pandas

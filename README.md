@@ -143,7 +143,7 @@ Typ daarna in Claude Code:
 ```
 /timtim:profiel
 ```
-(5 korte vragen, zodat TimTim zijn uitleg op jou afstemt) en daarna:
+(6 korte vragen, zodat TimTim zijn uitleg op jou afstemt) en daarna:
 ```
 /timtim:setup-check
 ```
@@ -199,13 +199,23 @@ Vastgelopen? Vraag het aan TimTim (`/timtim:foutmelding`) of aan Tim in de les.
 | `/timtim:logboek` | een beslissing in je beslissingslogboek zetten |
 | `/timtim:oefen-gesprek` | oefenen voor het no-AI gesprek |
 | `/timtim:setup-check` | is je laptop klaar? |
-| `/timtim:cursus` | vragen over lessen, opdrachten en planning |
+| `/timtim:cursus` | vragen over lessen, slides, opdrachten en begrippen |
+| `/timtim:mijn-cursus` | de cursus omzetten naar jouw werk en jouw data |
 
 **Bijwerken** — Tim voegt tijdens het jaar lesinhoud toe:
 ```
 claude plugin update timtim@syntra
 ```
 Of automatisch: typ `/plugin` in Claude Code → *Marketplaces* → `syntra` → *Enable auto-update*.
+
+**Had je `syntra-ds` al van vroeger?** Er kwamen packages bij. Bijwerken, in de cursusmap:
+```
+conda env update -n syntra-ds -f environment.yml
+```
+
+**De cursus over jouw werk.** Maak een map `mijn-cursus` met je data in `data`, start Claude Code daar en
+typ `/timtim:mijn-cursus`. TimTim zet de voorbeelden om, les per les, en laat de structuur zoals ze is.
+Gebruik enkel data die je mag gebruiken, zonder namen van klanten of collega's.
 
 **Uitzetten of verwijderen**
 ```
@@ -229,6 +239,8 @@ plugins/timtim/
 ├─ output-styles/timtim.md          de coach zelf (altijd actief zolang de plugin aan staat)
 ├─ hooks/hooks.json                 bij elke start: profiel + conda-check
 ├─ scripts/session-start.sh
-└─ skills/                          de /timtim:...-commando's en de cursuskennis (skills/cursus/)
+└─ skills/                          de /timtim:...-commando's
+   ├─ cursus/                       samenvatting per les en woordenlijst, gemaakt uit cursus.html
+   └─ mijn-cursus/                  werkwijze, gids per les en gereedschap voor een persoonlijke versie
 ```
 </details>

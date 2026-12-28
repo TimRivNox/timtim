@@ -31,7 +31,8 @@ opdrachten en afspraken van de opleiding.
 | `/timtim:logboek` | een beslissing in je beslissingslogboek zetten |
 | `/timtim:oefen-gesprek` | oefenen voor het no-AI gesprek over je project |
 | `/timtim:setup-check` | is je laptop klaar voor de opleiding? |
-| `/timtim:cursus` | vragen over lessen, opdrachten, planning en begrippen |
+| `/timtim:cursus` | vragen over lessen, slides, opdrachten en begrippen |
+| `/timtim:mijn-cursus` | de cursus, een les of een slide omzetten naar jouw werk en jouw data |
 
 **Tip**: je hoeft de commando's niet te onthouden. Vraag gewoon "leg dit uit" of "ik snap deze
 fout niet"; TimTim kiest zelf het juiste hulpmiddel.

@@ -1,9 +1,14 @@
 {
   "name": "timtim",
   "displayName": "TimTim",
-  "description": "Studiecoach voor de opleiding Data Scientist (Syntra): een volwaardige coding agent die uitlegt wat hij doet, korte prompttips geeft en de lessen, opdrachten en afspraken van de opleiding kent.",
+  "description": "Studiecoach voor de opleiding Data Scientist (Syntra): een volwaardige coding agent die uitlegt wat hij doet, korte prompttips geeft en de lessen, opdrachten en afspraken van de opleiding kent, en die de cursus kan omzetten naar je eigen werk en data.",
   "author": {
     "name": "Tim (RivNox)"
   },
-  "keywords": ["onderwijs", "data science", "coach", "nederlands"]
+  "keywords": [
+    "onderwijs",
+    "data science",
+    "coach",
+    "nederlands"
+  ]
 }

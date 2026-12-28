@@ -15,6 +15,8 @@ Focus: `$ARGUMENTS` (leeg = een mix).
 
 ## Voorbereiding (zonder de cursist te vervelen)
 
+0. Weet je voor welke evaluatie de cursist oefent, lees dan de criteria: `1.9`, `2.13` of `3.10` in de
+   skill `cursus` (map `lessen`). Stel vragen die bij die criteria horen.
 1. Bekijk het project in de huidige map: de structuur, het hoofdscript of `app.py`, de
    data-stappen, `README.md` en vooral `beslissingslogboek.md` als dat bestaat.
 2. Kies **6 vragen**, van makkelijk naar moeilijk, uit deze soorten:

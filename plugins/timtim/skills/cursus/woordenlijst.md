@@ -1,515 +1,365 @@
-# Woordenlijst — Data Scientist, jaar 1
-
-Alle begrippen uit het cursusplan (modules 1–4) en de uitgewerkte lessen, alfabetisch. Tussen haakjes staat waar het begrip vooral aan bod komt. Begrippen uit lessen die nog niet uitgewerkt zijn, kunnen nog veranderen.
-
----
-
-**Aanname / bron / gemeten** (M2)
-Drie labels voor elk getal. *Gemeten*: uit de eigen data. *Bron*: uit een externe publicatie, met link. *Aanname*: een inschatting, en zo behandel je het ook.
-
-**Aannamelog** (M2)
-Een tabel met al je aannames, met vijf kolommen: aanname · waarom denken we dit? · hoe checken we het? · wat als ze fout is? · status. Zo maak je fouten goedkoop: je ziet ze vroeg.
-
-**Abstractie** (M1)
-Weglaten wat er voor jouw vraag niet toe doet, zoals een metrokaart enkel de haltes en lijnen toont. Bij data: enkel de kolommen kiezen die je nodig hebt.
-
-**Adoptie** (M2)
-Mensen gebruiken een tool echt, in hun dagelijks werk. Adoptiedrempels ontdek je door mee te kijken, niet door te vragen "zou je dit gebruiken?".
-
-**Advocaat van de duivel** (M2)
-Een rol waarin je (of een AI) bewust de zwakste punten van een voorstel zoekt. Een taalmodel is standaard vriendelijk, dus je moet er expliciet om vragen.
-
-**Afweging tussen drie dingen** (M2)
-Wachtrij, kost en complexiteit: geen oplossing wint op alle drie.
-
-**Agent** (M1)
-Een AI die niet één antwoord geeft, maar in een lus werkt: plannen, een actie uitvoeren, het resultaat bekijken en bijsturen, tot de taak klaar is. Claude Code is een agent.
-
-**Agent-lus** (M1)
-De cyclus plan → actie → observatie → bijsturen. Een losse prompt geeft één antwoord; een agent doorloopt die lus meerdere keren.
-
-**Aggregatie** (M1, M2)
-Veel rijen samenvatten tot één getal per groep, bv. het aantal crashes per decennium of de stiptheid per dag. Een aggregaat is veel kleiner dan de ruwe data.
-
-**AI-contract** (M1)
-De afspraak van de opleiding: alles mag met AI, maar alles moet je kunnen uitleggen.
-
-**Algoritme** (M1)
-Een precieze reeks stappen om een probleem op te lossen, ook voor lege of rare waarden. Je kan het eerst in gewone taal of pseudocode opschrijven.
-
-**Anaconda** (M1)
-Een Python-distributie met de pakketbeheerder conda. In deze opleiding werk je met Anaconda en de gedeelde omgeving `syntra-ds`.
-
-**Anonimiseren** (M2)
-Namen en herleidbare info vervangen vóór je data of tekst deelt of aan een AI-tool geeft. Het is meer dan de naam weghalen: alles waarmee je iemand (of een bedrijf) kan herkennen, moet weg.
-
-**API** (M1, M4)
-Een manier waarop programma's met elkaar praten: je vraagt data op via een webadres met parameters. Let op kosten per oproep, en zet sleutels nooit in je code.
-
-**ARINC-scan** (M2)
-De boarding-pass-scan aan de ingang van de screening; dat is de data van de luchthaven-case.
-
-**Auth (authenticatie)** (M4)
-Bewijzen wie je bent bij een API, meestal met een sleutel of token.
-
-**Baseline** (M2)
-Wat er vandaag gebeurt, met de mensen erbij die bijsturen. Een nieuw voorstel moet minstens de huidige werking én een simpele regel verslaan.
-
-**Beïnvloedbare oorzaak** (M2)
-De oorzaak in je probleemboom waar je echt iets aan kan veranderen. Die omcirkel je en werk je verder uit.
-
-**Beslisladder / filtervraag** (M2)
-Drie vragen in volgorde: kan je het oplossen zonder data (proces, afspraak, communicatie)? Volstaat een simpele regel of een vast dashboard? Is er een complex, veranderend patroon? Pas bij die laatste kies je een methode.
-
-**Beslissingslogboek** (alle modules)
-Je notities van welke AI-voorstellen je verwierp of aanpaste, en waarom. Het terugkerende instrument van elk project en de basis voor elk no-AI gesprek.
-
-**Bibliotheek** (M2)
-Map met alle bronnen over een proces, waar Claude een index van maakt.
-
-**Binair zoeken** (M1)
-Zoeken door telkens de helft weg te gooien, zoals bij het raadspel "vroeger of later?". In een gesorteerde lijst van 5 268 elementen vind je zo iets in 13 stappen.
-
-**Branch** (M1)
-Een aparte ontwikkellijn in git, zodat je een wijziging kan maken zonder de hoofdversie aan te raken. Later voeg je ze samen (merge).
-
-**Bronneninventaris** (M2)
-Tabel met per bron: systeem, eigenaar, granulariteit, frequentie en persoonsgegevens.
-
-**Business Understanding** (M2)
-De eerste fase van CRISP-DM: begrijpen welk probleem je oplost, voor wie, en wanneer het project geslaagd is. De fase die het vaakst wordt overgeslagen.
-
-**Businesscase** (M2)
-Een onderbouwd voorstel: welk probleem, voor wie, wat het waard is, wat het kost, welke risico's en aannames. In module 2 schrijf je er een over je eigen werkcontext.
-
-**Caching** (M1)
-Een resultaat bewaren zodat de computer het niet elke keer opnieuw moet berekenen. In Streamlit doe je dat met `@st.cache_data`, zodat je app snel blijft.
-
-**Capaciteitsdriehoek** (M2)
-Capaciteit, eenvoud en levering: je kan er maar twee tegelijk hebben. Voorbeeld uit de brouwerij: weinig tanks + eenvoudige planning → je mist leveringen.
-
-**Claude Code** (M1)
-De AI coding agent die je in deze opleiding gebruikt, in de terminal of in VS Code. Start hem pas nadat je `conda activate syntra-ds` deed.
-
-**CLAUDE.md** (M1)
-Een bestand in je projectmap met afspraken die Claude Code bij elke sessie opnieuw leest. Zo geef je een repo "geheugen en spelregels".
-
-**COALESCE** (M2)
-SQL-functie die NULL vervangt door een waarde.
-
-**Commit** (M1)
-Een momentopname van je bestanden in git, met een korte beschrijving. Commits zijn checkpoints waar jij of een agent naar kan teruggaan.
-
-**Computationeel denken** (M1)
-Een probleem zo opsplitsen en beschrijven dat een computer (of een AI) het kan uitvoeren. De vier pijlers: decompositie, patroonherkenning, abstractie en algoritme.
-
-**conda** (M1)
-De pakketbeheerder van Anaconda. Je maakt er environments mee, activeert ze en installeert pakketten.
-
-**Conda environment** (M1)
-Een aparte map met een eigen Python en eigen pakketten, zodat projecten elkaar niet storen. De cursus-environment heet `syntra-ds`: eerst activeren, dan pas coderen.
-
-**Correlatie ≠ causaliteit** (M3)
-Twee dingen die samen bewegen, veroorzaken elkaar niet noodzakelijk. Vaak verklaart een derde factor beide.
-
-**COUNT vs. COUNT DISTINCT** (M2, SQL)
-`COUNT` telt rijen, `COUNT DISTINCT` telt verschillende waarden. Tien bestellingen van één klant zijn tien rijen, maar één klant.
-
-**CRISP-DM** (alle modules)
-Een stappenplan voor data-projecten in zes fases: Business Understanding, Data Understanding, Data Preparation, Modeling, Evaluation, Deployment. Het is de kaart van de opleiding: M2 = fase 1, M3 = fase 2, M4 = fase 3.
-
-**CRM** (M2)
-Een systeem om klantgegevens en contacten bij te houden. Veel volume en veel persoonsgegevens.
-
-**Custom command** (M1)
-Een zelfgemaakt slash command in Claude Code: een vaste prompt die je met een korte naam oproept.
-
-**Cycle time** (M2)
-De tijd tussen twee scans van dezelfde verpakking, inclusief de onzichtbare wachttijd in stock.
-
-**Dashboard** (M1, M3)
-Een overzicht van de belangrijkste cijfers en grafieken voor iemand die er een beslissing mee neemt. Een dashboard dat niemand opent, is een klassiek faalpatroon.
-
-**Data contract** (M4)
-Een afspraak tussen wie data levert en wie ze gebruikt: welke kolommen, welke types en welke waarden toegelaten zijn.
-
-**Data storytelling** (M3)
-Een analyse vertellen als verhaal in vier stappen: situatie → complicatie → vraag → antwoord.
-
-**Databron** (M2)
-Een systeem met zijn eigen logica (wie voedt het, hoe vaak, met welk doel), niet zomaar een tabel. Voorbeelden: PLC/SCADA, MES, ERP, Excel-export, webshop/CRM, open data.
-
-**Datakwaliteit** (M4)
-Hoe bruikbaar data is voor je doel. In module 4 beoordeel je ze volgens zes dimensies en bouw je een validatielaag.
-
-**Datatype** (M3)
-Hoe de computer een waarde opslaat: tekst, geheel getal, kommagetal, datum, ja/nee. Een datum die als tekst is opgeslagen, sorteert verkeerd.
-
-**Decompositie** (M1)
-Een grote vraag opsplitsen in kleinere deelvragen, tot elk blad één bewerking op de data is. Zo wordt een vage vraag bouwbaar.
-
-**Deployen** (M1)
-Een app online zetten zodat anderen ze kunnen gebruiken, bv. via Streamlit Community Cloud.
-
-**Doorvragen** (M2)
-In een interview niet meteen naar de volgende vraag springen, maar dieper ingaan op een antwoord ("hoe lang duurt dat precies?"). Samen met stilte laten vallen en samenvatten.
-
-**Duplicaten** (M4)
-Dezelfde waarneming die meer dan één keer in je data staat. Ze vertekenen tellingen en sommen.
-
-**EDA (exploratory data analysis)** (M3)
-Data verkennen vóór je conclusies trekt: vorm, ontbrekende waarden, verdelingen, uitschieters, verbanden. Met een vast recept, zodat je niets vergeet.
-
-**Eigenaarschap** (M2)
-Wie beheert een databron, en wie mag toegang geven? Dat de data bestaat, betekent niet dat je ze mag gebruiken. De eigenaar is zelden IT.
-
-**environment.yml** (M1)
-Het bestand dat beschrijft welke pakketten in een conda-environment horen. De cursus heeft er één voor `syntra-ds`; die hoort niet in je app-repo.
-
-**ERP** (M2)
-Het bedrijfsbrede systeem voor bestellingen, voorraad, productie en rapportering (bv. SAP). Data is er vaak al geaggregeerd, bv. per maand.
-
-**ETL** (M2)
-Job die de analytische database vult uit het operationele systeem.
-
-**Excel-export** (M2)
-Excel is een uitvoerformaat, geen bron. Bij een volgende export kunnen kolomnaam, scheidingsteken of decimaalteken veranderen.
-
-**Explain-back** (M2)
-Je legt in eigen woorden uit waarom het resultaat klopt.
-
-**Extrapoleren** (M2)
-Voorspellen buiten het bereik van de trainingsdata. Machine learning doet dat slecht, een fysisch model wel.
-
-**Fan-out** (M2, SQL)
-Na een join heb je meer rijen dan verwacht, omdat één rij aan meerdere rijen gekoppeld werd. Sommen en tellingen worden dan te groot.
-
-**Feedback-lus** (M2)
-Een oorzaak die zichzelf versterkt, een vicieuze cirkel. Voorbeeld: meer voorraad → langere gemeten doorlooptijd → nog meer besteld.
-
-**Fix-agent** (M1)
-Een gespecialiseerde agent (een bestand in `.claude/agents/`) die je laat helpen bij het debuggen volgens vaste regels.
-
-**Frequentie** (M2)
-Hoe vaak er nieuwe data bijkomt en hoe snel je eraan kan. Niet hetzelfde als granulariteit: fijne data kan traag beschikbaar zijn.
-
-**Function calling / tools** (M1)
-De manier waarop een agent acties uitvoert: een tool oproepen met een vast schema (bestand lezen, commando draaien). Geen tool = geen actie, hoe goed de prompt ook is.
-
-**Fuzzy matching** (M4)
-Waarden koppelen die bijna, maar niet exact gelijk zijn: tikfouten, andere schrijfwijzen.
-
-**Fysisch model** (M2)
-Een model dat een proces beschrijft met gekende natuurwetten, bv. hoe snel gist suiker omzet bij een bepaalde temperatuur. Werkt met weinig data en kan ook buiten de gemeten omstandigheden rekenen.
-
-**GDPR-reflex** (M2)
-Herkennen wanneer een bron persoonsgegevens bevat, ook als de tabel technisch lijkt. De volledige GDPR-module komt in jaar 2.
-
-**Git** (M1)
-Een systeem voor versiebeheer: het houdt elke versie van je bestanden bij. Basiscommando's: `init`, `add`, `commit`, `push`, `pull`.
-
-**git diff** (M1)
-Toont regel per regel wat de AI veranderde.
-
-**GitHub** (M1)
-Een website waar je git-repo's online bewaart en deelt. Streamlit Community Cloud haalt je app daar op.
-
-**Goodhart, wet van** (M2)
-Zodra een cijfer een doel wordt, meet het niet meer goed. Daarom geef je elke KPI een tegengewicht.
-
-**Granulariteit** (M1, M2)
-Hoe fijn één rij in je data is: per meting, per lot, per dag, per maand. Hoe granulairder, hoe meer je zelf kan uitrekenen, en hoe meer werk.
-
-**Groepsdossier** (M2)
-Gesprekslog, stakeholders, voorstel en logboek van je groep, bijgehouden in git.
-
-**Hooks** (M1)
-In Claude Code: commando's die automatisch draaien op vaste momenten in een sessie.
-
-**Idempotentie** (M4)
-Een stap twee keer uitvoeren geeft hetzelfde resultaat als één keer. Bv. een pipeline die bij opnieuw draaien geen dubbele rijen toevoegt.
-
-**Imputeren** (M4)
-Een ontbrekende waarde invullen met een schatting. Vraag eerst waarom ze ontbreekt; imputeren is een aanname.
-
-**Integratie** (M2)
-Een tool rechtstreeks koppelen aan een bedrijfssysteem zoals een ERP, in plaats van met uploads te werken. Duur in IT-capaciteit, beveiliging en onderhoud; pas verantwoord met genoeg gebruikers.
-
-**Interviewtrechter** (M2)
-De opbouw van een goed interview: intro → hoe ziet je week eruit → de laatste keer dat het misliep → wat het kostte → "wie moet ik nog spreken?".
-
-**Join** (M2, SQL)
-Twee tabellen koppelen via een gemeenschappelijke kolom, bv. bestellingen aan klanten.
-
-**JSON** (M4)
-Een tekstformaat voor gestructureerde data, veel gebruikt door API's.
-
-**Kampioen** (M2)
-Een gebruiker die meebouwt en later de tool beheert, ontstaan uit een persoonlijke band.
-
-**Knapsack** (M2)
-Een OR-probleem met beslissing, doel en beperking, zoals zendingen in een wagen van 24 ton laden.
-
-**KPI (key performance indicator)** (M2)
-Een getal waarop iemand een beslissing neemt, met een doel. De test: wie verandert wat als dit getal morgen slechter is? Kies KPI's op drie lagen: model, operationeel, business.
-
-**Leidende / hypothetische / gesloten vraag** (M2)
-Drie soorten slechte interviewvragen. Leidend: bevat een aanname. Hypothetisch: "zou je…?". Gesloten: enkel ja of nee.
-
-**LLM-agent** (M2)
-Een systeem waarin een taalmodel vrije tekst (PDF's, mails, notities) interpreteert en zelf de volgende stap of tool kiest. Laat het bronnen vermelden, zodat een mens kan nalezen.
-
-**Logging** (M4)
-Bijhouden wat een programma of pipeline deed, wanneer, en wat er misliep.
-
-**Machine learning (ML)** (M2)
-Een model dat een patroon leert uit veel historische voorbeelden en het herkent in nieuwe gevallen. Het voorspelt enkel betrouwbaar binnen wat het al gezien heeft.
-
-**Marketplace / plugin** (M1)
-De bron (`syntra`) waaruit je de plugin `timtim` installeert met `claude plugin marketplace add`.
-
-**MCP (Model Context Protocol)** (M1)
-Een standaard om een agent te koppelen aan externe diensten en data, zoals je mailbox of een kaartendienst. Een MCP-server geeft de agent extra tools.
-
-**Mediaan** (M2, M3)
-De middelste waarde als je alles sorteert. Minder gevoelig voor uitschieters dan het gemiddelde.
-
-**Meetniveau** (M3)
-Wat een waarde betekent: nominaal (categorieën zonder volgorde), ordinaal (met volgorde) of interval/ratio (getallen om mee te rekenen). Het bepaalt wat je mag berekenen en welke grafiek past.
-
-**Mendelow-raster** (M2)
-Een 2 × 2-raster met invloed op het project (niet meer "macht") en belang bij het resultaat. De vier strategieën: nauw betrekken, tevreden houden, informeren, opvolgen.
-
-**Merge conflict** (M1)
-Git kan twee wijzigingen niet automatisch samenvoegen, omdat ze dezelfde regel aanpassen. Jij (of de agent, met jouw goedkeuring) kiest welke versie blijft.
-
-**MES (manufacturing execution system)** (M2)
-Het systeem dat de productie volgt per gebeurtenis, bv. één rij per lot met begin, einde en tank.
-
-**Metriek** (M2)
-Alles wat je kan meten. Pas als iemand erop beslist, met een doel, wordt het een KPI.
-
-**Missing values** (M1, M4)
-Ontbrekende waarden. Een lege waarde is niet hetzelfde als 0: wie ze met 0 opvult, vertekent gemiddelden.
-
-**Monte-Carlo-simulatie** (M2)
-Een simulatie die een scenario heel vaak doorrekent met willekeurige variatie, om te zien wat er gemiddeld en in slechte gevallen gebeurt.
-
-**Multi-agent / squads** (M1)
-Meerdere agents met elk een vaste rol, bv. een plan-agent, code-agents en een review-agent. Nuttig bij complexe software; bij analyses is een korte lus met één agent en een mens die goedkeurt meestal beter.
-
-**NiceGUI** (M1)
-Event-gedreven Python-UI-pakket zonder rerun, een alternatief voor Streamlit.
-
-**No-AI gesprek** (alle modules)
-Het evaluatiemoment aan het einde van elke module: zonder AI-hulp uitleggen en verdedigen wat je gebouwd hebt en waarom.
-
-**Noemerprobleem** (M1)
-Een aantal zegt weinig zonder "ten opzichte van wat?". Minder crashes betekent niet veiliger als je niet weet hoeveel vluchten er waren.
-
-**NULL** (M2, SQL)
-De SQL-term voor een ontbrekende waarde. NULL is geen 0 en telt in veel berekeningen niet mee.
-
-**Offering pattern** (M2)
-In de luchthaven-case: het model dat voorspelt welk deel van de passagiers van een vlucht in elk blok van 10 minuten vóór vertrek aan de screening komt, per segment × gate-zone × vertrekuur, in een oude en een nieuwe versie.
-
-**Open data** (M2)
-Publiek beschikbare datasets. Vaak geen eigenaar die je kan bellen en geen vast update-ritme, wel een bron die je moet vermelden.
-
-**Operationaliseren** (M4)
-Een analyse of model zo inrichten dat het elke dag betrouwbaar draait, niet enkel één keer op je laptop.
-
-**Operations research (OR)** (M2)
-Rekenen naar de beste keuze gegeven een doel en beperkingen, bv. de optimale bestelhoeveelheid. OR voorspelt niet, het optimaliseert.
-
-**Paginering** (M4)
-Een API geeft grote resultaten in stukken (pagina's) die je een voor een ophaalt.
-
-**pandas** (M1, M3)
-De Python-bibliotheek om met tabellen (DataFrames) te werken: inlezen, filteren, groeperen, samenvatten.
-
-**Parquet** (M1, M4)
-Een compact en snel bestandsformaat voor tabellen, dat ook de datatypes bewaart. Dezelfde data is als Parquet veel kleiner en sneller in te lezen dan als CSV.
-
-**Patroonherkenning** (M1)
-Gelijkenissen zien en in categorieën indelen, bv. crash-oorzaken uit vrije tekst. De categorieën zijn een keuze die je vastlegt.
-
-**Permissiemodus (Shift+Tab)** (M1)
-Live schakelaar voor hoeveel vrijheid de agent heeft: Manual, Accept edits, Plan of Auto.
-
-**Permissions** (M1)
-In Claude Code: wat de agent zelfstandig mag doen en waarvoor hij toestemming moet vragen.
-
-**Pipeline** (M1, M4)
-Een vaste reeks stappen die data van de ruwe bron tot het eindresultaat brengt, waarbij elke stap te controleren is.
-
-**Pitch** (M2)
-Een korte, overtuigende presentatie van je voorstel, bv. voor een (fictief) directiecomité.
-
-**PLC / SCADA** (M2, M4)
-De computers die machines sturen en meten. Ze leveren veel technische meetpunten ("tags"), vaak om de paar minuten een meting.
-
-**Poortwachter** (M2)
-IT of data-eigenaar die beslist of het kan draaien en wie het onderhoudt.
-
-**ppm** (M2)
-Deeltjes per miljoen: een eenheid voor kleine concentraties, bv. zuurstof in gas.
-
-**Pre-alignment** (M2)
-Elke deelnemer vooraf apart spreken, zodat niemand in de gezamenlijke meeting verrast wordt.
-
-**Primary key / foreign key** (M2)
-Het nummer van een rij, en een verwijzing naar dat nummer in een andere tabel.
-
-**Probleemboom** (M2)
-Een tekening met het kernprobleem als stam, de oorzaken als wortels (in lagen) en de gevolgen als kruin. Er staan geen oplossingen in.
-
-**Probleemdefinitie-fout** (M2)
-De meest voorkomende reden waarom data-projecten mislukken: niet het model, maar een verkeerd of vaag probleem.
-
-**Projectfiche** (M2)
-Het template `projectfiche.md`: probleem, KPI's, baseline, waarde in euro's, scope en aannamelog. De basis voor je businesscase en pitch.
-
-**Prompt** (M1)
-De opdracht die je aan een AI geeft. Een goede prompt is een specificatie: zo precies dat de AI weinig moet gokken.
-
-**Pseudocode** (M1)
-De stappen van een algoritme in gewone taal, in de vorm van code maar zonder echte programmeertaal.
-
-**Pull request (PR)** (M1)
-Een voorstel om de wijzigingen van een branch samen te voegen met de hoofdversie, zodat iemand ze eerst kan nakijken.
-
-**pytest** (M1)
-Een Python-tool om automatische tests te draaien. Groene tests zijn geen bewijs dat alles klopt: vraag altijd "wat test dit niet?".
-
-**Rate limit** (M4)
-Een grens aan het aantal API-oproepen per tijdseenheid.
-
-**Repo (repository)** (M1)
-Een projectmap onder git-versiebeheer, lokaal en/of op GitHub.
-
-**Reproduceerbaarheid** (M4)
-Met dezelfde input krijgt iemand anders (of jij later) hetzelfde resultaat.
-
-**requirements.txt** (M1)
-Een lijst van de pakketten die één app nodig heeft. Streamlit Community Cloud gebruikt ze om je app online te installeren.
-
-**Rerun (Streamlit)** (M1)
-Bij elke klik voert Streamlit je script opnieuw van boven naar onder uit. Wat moet blijven bestaan, bewaar je bewust.
-
-**REST** (M4)
-Een veelgebruikte stijl van web-API's: je vraagt gegevens op via webadressen.
-
-**Rubric** (M1)
-Beoordelingsblad met 5 criteria, elk gescoord van 0 tot 4.
-
-**Scheduling** (M4)
-Een script of pipeline automatisch laten draaien op vaste momenten.
-
-**Scope** (M2)
-Wat je wél en vooral wat je níet doet in een project, en waar het systeem stopt en een mens overneemt.
-
-**Scraping** (M4)
-Data automatisch van webpagina's halen. Vraag altijd eerst of het mag.
-
-**Second brain** (M2)
-Markdown-bestanden over mensen en projecten die je aan Claude meegeeft.
-
-**Secrets** (M1, M4)
-Sleutels en wachtwoorden. Nooit in je code of op GitHub; in Streamlit bv. in `.streamlit/secrets.toml`.
-
-**Simpson's paradox** (M3)
-Een verband in de totale groep kan verdwijnen of omkeren als je de subgroepen apart bekijkt.
-
-**Simulatie** (M2)
-Een vereenvoudigd model van een systeem waarmee je "wat als?"-scenario's afspeelt. Valideer eerst tegen wat er echt gebeurde, simuleer pas dan het alternatief.
-
-**Skill** (M1)
-Een benoembaar, herbruikbaar instructiepakket dat een agent zelf oproept wanneer het past, bv. een vast rapport op een dataset.
-
-**Slash command** (M1)
-Een commando in Claude Code dat met `/` begint, bv. `/clear` (gesprek wissen), `/init` of `/help`.
-
-**Spec (specificatie)** (M1)
-Een precieze beschrijving van wat je wil laten bouwen: lay-out, elementen, data, filters, stappen en controle. Hoe preciezer, hoe minder de AI zelf invult.
-
-**SQL** (M2)
-De taal waarmee je vragen stelt aan een database.
-
-**Stacktrace** (M1)
-Het foutbericht van Python met de reeks functie-oproepen die tot de fout leidde. De laatste regels vertellen meestal welk soort fout het is en waar.
-
-**Stakeholder** (M2)
-Iedereen die beslist, gebruikt, betaalt of iets verliest als het project lukt. Vijf rollen: sponsor, gebruiker, expert, bouwer, concurrent/blokkeerder.
-
-**stakeholders.md** (M2)
-Een bestand in je projectmap met je stakeholderkaart. Je kan het aan Claude meegeven als context voor een volgende interviewgids of mail.
-
-**SteerCo** (M2)
-Vast overleg van beslissers dat het project bijstuurt.
-
-**Step7** (M2, M4)
-De Siemens-software waarmee PLC's geprogrammeerd worden, bv. in de brouwerij-case.
-
-**Sterschema** (M2)
-Eén feit-tabel omringd door dimensietabellen.
-
-**Streamlit** (M1)
-Een Python-bibliotheek om snel een web-app of dashboard te bouwen. Streamlit Community Cloud zet zo'n app online vanuit een GitHub-repo.
-
-**Survivorship bias** (M3)
-Enkel kijken naar wat "overleefd" heeft, en daardoor verkeerde conclusies trekken.
-
-**Symptoom vs. oorzaak** (M2)
-Een symptoom is wat je ziet (lange wachtrijen), een oorzaak is waarom het gebeurt. Wie het symptoom bestrijdt, lost het probleem zelden op.
-
-**syntra-ds** (M1)
-De gedeelde conda-environment van de cursus. Vaste volgorde: terminal openen → `conda activate syntra-ds` → pas dan coderen of `claude` starten.
-
-**Tegengewicht-KPI** (M2)
-Een tweede KPI die bewaakt wat niet slechter mag worden als je op de eerste stuurt.
-
-**Terminal** (M1)
-Het venster waarin je commando's typt. Op Windows gebruik je PowerShell, bv. in VS Code.
-
-**Terugverdientijd** (M2)
-Na hoeveel jaar een investering terugverdiend is: kost gedeeld door waarde per jaar.
-
-**Test** (M1)
-Code die automatisch nagaat of een stap doet wat hij moet doen. Een juist getal bewijst niet dat je methode juist is.
-
-**Ticket** (M2)
-Eén gesprek van 4 minuten met één persoon, één per groep per ronde (klantproject).
-
-**Tidy data** (M3)
-Een nette tabelvorm: elke kolom één variabele, elke rij één waarneming, elke cel één waarde.
-
-**Tijdreeks** (M4)
-Metingen die in de tijd geordend zijn, bv. PLC-data per 10 minuten.
-
-**TimTim** (M1)
-Studiecoach-plugin voor Claude Code die uitlegt wat hij doet en de opleiding kent.
-
-**Transcript** (M2)
-De uitgeschreven tekst van een gesprek. Controleer elk citaat dat een AI eruit haalt.
-
-**Validatielaag** (M4)
-Code die binnenkomende data controleert tegen afspraken en de pipeline stillegt bij slechte data.
-
-**Virtual environment (venv)** (M1)
-De standaardmanier van Python om een aparte omgeving per project te maken. In software-ontwikkeling gebruikelijk; in deze cursus werk je met een gedeelde conda-environment.
-
-**Voorstel** (M2)
-Een keuze (analyse, demo, workflow of automatisatieplan) op één pagina.
-
-**VS Code** (M1)
-De code-editor van de opleiding, met ingebouwde terminal.
-
-**Waardeboom** (M2)
-Waarde per jaar = verbetering × volume × prijs per eenheid, verder opgesplitst tot elk blad een getal is dat je kan checken. Reken met drie scenario's.
-
-**winget** (M1)
-De pakketbeheerder van Windows, waarmee je onder meer git installeert.
-
-**Zes soorten mensen** (M2)
-Sponsor, budgethouder, bouwer, bedreigde planners, kampioen en poortwachter: wie er rond een project staat.
+# Woordenlijst
+
+Alle begrippen uit het register van de cursus, met de slide waar ze uitgelegd worden. Staat er geen uitleg bij, lees dan die slide.
+
+- **80-20-regel (Pareto)**: (`3.1/tachtig`)
+- **A/B-test**: Loot mensen in twee groepen, geef elke groep een andere versie, en vergelijk. (`3.8/test`, `3.7/ab`)
+- **ABC-analyse**: (`3.1/tachtig`)
+- **Absoluut en relatief pad**: (`2.2/pad`, `1.2/pad`)
+- **Abstractie**: Weglaten wat er voor jouw vraag niet toe doet, zoals een metrokaart enkel de haltes en lijnen toont. Bij data: enkel de kolommen kiezen die je nodig hebt. (`1.3/kaart-weg`, `1.3/kolommen`)
+- **Afgeleide kolom**: (`1.8/echt`)
+- **Agent**: Een AI die niet enkel antwoordt, maar ook zelf stappen zet: bestanden lezen, code draaien, het resultaat nakijken. (`1.4/een-agent-herhaalt-vier-stappen-to`)
+- **Aggregeren (groupby)**: (`2.5/groupby`, `2.5/bouw`, `2.11/stappen`)
+- **AI-contract**: De afspraak van de opleiding: alles mag met AI, maar alles moet je kunnen uitleggen. (`1.1/contract`)
+- **Alfa en de grens van 5%**: (`3.8/pwaarde`, `3.8/paren`)
+- **Algoritme en pseudocode**: Een precieze reeks stappen om een probleem op te lossen, ook voor lege of rare waarden. Je kan het eerst in gewone taal of pseudocode opschrijven. (`1.3/algoritme`)
+- **Alle soorten grafieken op een blad**: (`3.2/spiek`)
+- **Almanak als tegenstander (baseline)**: (`3.9/almanak`)
+- **Altair**: (`2.10/altair`)
+- **ANOVA**: (`3.8/anova`, `3.7/toetsen`)
+- **API zoeken (Common Indices)**: (`2.7/zoek-api`)
+- **API**: Een loket waar een programma iets kan vragen aan een ander programma, volgens vaste regels. (`2.7/cache`)
+- **API**: Een loket waar een programma iets kan vragen aan een ander programma, volgens vaste regels. (`2.7/loket`, `2.7/soorten-api`, `2.7/mcp`)
+- **API-sleutel**: (`2.7/soorten-api`, `2.7/sleutel-api`)
+- **Array (numpy)**: (`2.3/zoom-px`, `2.3/geheugen`)
+- **As, afgeknipt**: (`3.6/as`)
+- **ASCII**: (`1.7/codering`)
+- **Assen (axis)**: (`2.3/as`, `2.3/assen`)
+- **Bandiet (multi-armed bandit)**: (`3.8/bandiet`)
+- **Barplot en staafdiagram**: (`3.2/lab`, `3.2/nul`, `3.2/at-vg`)
+- **Basiskans (prior)**: (`3.5/bayes4`, `3.5/bayes`)
+- **Bayes, de regel van**: (`3.5/bayes`, `3.5/bayes4`, `3.4/fraude`)
+- **BeautifulSoup**: (`2.8/soep`)
+- **Bergketen (ridgeline)**: (`3.2/bouwstenen`, `3.2/at-vd`)
+- **Beslisboom**: (`3.4/bomen`)
+- **Beslissingslogboek**: Je notities van welke AI-voorstellen je verwierp of aanpaste, en waarom. Het terugkerende instrument van elk project en de basis voor elk no-AI gesprek. (`1.3/editor`)
+- **Bestand, map en pad**: (`1.2/pad`, `1.2/kwijt-pad`)
+- **Bestandsformaten**: (`1.7/families`, `1.7/bronnen`)
+- **Bewijsblad**: (`2.12/vb-blad`, `2.12/maak`)
+- **Bias, zie vertekening**: (`3.6/digest`)
+- **Binair zoeken**: Zoeken door telkens de helft weg te gooien, zoals bij het raadspel "vroeger of later?". In een gesorteerde lijst van 5 268 elementen vind je zo iets in 13 stappen. (`1.3/zoeken`)
+- **Binomiale verdeling**: (`3.1/binomiaal`, `3.1/familie`)
+- **Block bootstrap**: (`3.9/loten`, `3.9/toeval`)
+- **Bokeh**: (`2.10/bokeh`)
+- **Bollenkaart (proportional symbol map)**: (`3.3/at-kt`, `3.3/bollen`)
+- **Bonferroni**: (`3.7/dieet`, `3.8/paren`)
+- **Bootstrap**: Loot telkens opnieuw uit je eigen data, en kijk hoeveel je antwoord schommelt. (`3.6/boot`, `3.7/marge`)
+- **Bootstrap**: Loot telkens opnieuw uit je eigen data, en kijk hoeveel je antwoord schommelt. (`3.9/toeval`)
+- **Box plot**: (`3.1/doosbouw`, `3.2/at-vd`, `3.2/lab`)
+- **Boxplot en viool**: Een doos rond de middelste helft van de data, met een streep op de mediaan. (`3.1/doosbouw`)
+- **Branch en merge**: Een aparte ontwikkellijn in git, zodat je een wijziging kan maken zonder de hoofdversie aan te raken. Later voeg je ze samen (merge). (`1.4/een-branch-is-een-zijspoor-naast-m`, `1.4/git-meer`, `2.11/git-a`)
+- **Broadcasting**: (`2.3/kanalen`)
+- **Brugtabel**: (`1.8/brugtabel`, `1.8/brug`)
+- **Burr-verdeling**: (`3.5/splitsen`)
+- **Businesscase bij een klant**: (`1.9/aanpak`)
+- **Businesscase**: Een onderbouwd voorstel: welk probleem, voor wie, wat het waard is, wat het kost, welke risico's en aannames. In module 2 schrijf je er een over je eigen werkcontext. (`1.9/aanpak`)
+- **Cache**: Een antwoord bewaren zodat je het niet opnieuw moet vragen of berekenen. (`2.7/cache`, `2.7/cache-code`)
+- **Caching in Streamlit**: (`2.11/cachesim`, `2.11/overleven`)
+- **Cartogram**: (`3.3/vlakken`)
+- **CCDF en overlevingscurve**: (`3.1/cdfbouw`, `3.1/logas`)
+- **Centrale limietstelling**: Gemiddeldes van veel losse waarden volgen een klokvorm, ook als de waarden zelf dat niet doen. (`3.5/clt`, `3.5/clt4`)
+- **Chained assignment**: (`2.4/kopie`)
+- **Chi-kwadraat**: (`3.8/chi`, `3.8/scheef`, `3.7/toetsen`)
+- **Choropleet (choropleth map)**: Een kaart waarop elk gebied een kleur krijgt volgens zijn waarde. (`3.3/start`, `3.3/at-kt`, `3.3/grenzen`)
+- **CLAUDE.md en SKILL.md**: Een bestand in je projectmap met afspraken die Claude Code bij elke sessie opnieuw leest. Zo geef je een repo "geheugen en spelregels". (`2.2/md3`)
+- **CLAUDE.md**: Een bestand in je projectmap met afspraken die Claude Code bij elke sessie opnieuw leest. Zo geef je een repo "geheugen en spelregels". (`1.4/claude-md-afspraken-die-elke-sessi`, `1.4/een-skill-meer-dan-een-prompt-lich`)
+- **Clusters**: (`3.4/clusters`)
+- **CNN en filters**: (`1.7/filter`, `1.7/cnn`, `1.7/cnn-echt`)
+- **Commit**: Een bewaarpunt in git, met een zin erbij over wat er veranderde. (`1.4/een-bestand-doorloopt-drie-zones-v`, `2.11/git-a`)
+- **Computationeel denken**: Een probleem zo opsplitsen en beschrijven dat een computer (of een AI) het kan uitvoeren. De vier pijlers: decompositie, patroonherkenning, abstractie en algoritme. (`1.3/pijlers`)
+- **concat**: (`2.5/stapel`, `2.5/dubbel`)
+- **Conda en environments**: De pakketbeheerder van Anaconda. Je maakt er environments mee, activeert ze en installeert pakketten. (`1.2/watstaater`, `1.2/elkekeer`)
+- **Confusion matrix**: (`3.9/regen`)
+- **Controlegroep**: Een groep die niets veranderde. Zonder die groep weet je niet of iets ook vanzelf gebeurd was. (`3.6/controle`, `3.8/controle`)
+- **Correlatie**: Een getal tussen -1 en 1 dat zegt hoe goed twee dingen samen op en neer gaan. Het zegt niet waarom. (`3.7/correlatie`, `3.7/matrix`)
+- **Correlatiematrix**: (`3.2/at-sh`)
+- **Correlatiematrix**: (`3.2/at-sh`, `3.3/schaal`)
+- **Coördinatenstelsel (CRS)**: (`2.10/graden`)
+- **CRISP-DM**: De zes fases van een dataproject, van de vraag van de klant tot iets dat hij gebruikt. (`1.1/crisp-dm-zes-fases-van-vraag-tot-g`, `1.5/kunnen`)
+- **csv inlezen (sep, decimal, encoding)**: (`2.2/csv`)
+- **Cumulatieve verdeling (CDF)**: (`3.1/cdfbouw`, `3.2/at-vd`)
+- **Cumulatieve verdeling (cdf)**: (`3.5/cdf`)
+- **Dashboard ontwerpen op papier**: (`1.3/einddoel`, `1.3/opdracht`, `1.3/tekenen`)
+- **Datacatalogus en ontologie**: (`1.8/semlaag`)
+- **Datashader**: (`2.9/datashader`)
+- **Datatypes**: (`3.4/bestand`)
+- **Datawarehouse**: Een databank om vragen aan te stellen, los van de databank waar de kassa in schrijft. (`1.8/stroom`)
+- **Datums in pandas**: (`2.6/omgewisseld`, `2.6/stukken`)
+- **De-icing**: (`1.9/icecon`, `1.9/drukte`)
+- **Decompositie**: Een grote vraag opsplitsen in kleinere deelvragen, tot elk blad één bewerking op de data is. Zo wordt een vage vraag bouwbaar. (`1.3/decompositie`)
+- **Definities vastleggen (te laat, klant, omzet)**: (`1.8/betekenis`, `1.8/herhaal`, `1.8/begin`)
+- **Deployen**: Een app online zetten zodat anderen ze kunnen gebruiken, bv. via Streamlit Community Cloud. (`1.2/cloud`)
+- **Dichtheid op de y-as (density)**: (`3.1/yassen`, `3.1/asvraag`)
+- **Digital twin**: (`1.1/case-magazijn`)
+- **Dijkstra en kortste pad**: (`2.10/kortste`, `2.10/omweg`)
+- **Doorgeknipte as**: (`3.2/nul`, `3.2/waterval`)
+- **Doorzichtige histogrammen (alpha)**: (`3.1/vergelijken`)
+- **Draaitabel en pivot_table**: (`2.5/draai`, `2.5/start`)
+- **Drempel, praktische**: (`3.7/drempel`, `3.8/praktisch`)
+- **dtype en overloop (uint8)**: (`2.3/helder`, `2.3/geheugen`)
+- **Dubbele sleutel (validate)**: (`2.5/veel`)
+- **Dunder methods**: (`2.1/dunder`)
+- **Ecologische fout**: (`3.7/nobel`)
+- **Eenheid van meten (treinen of aankomsten)**: (`3.2/waarheden`)
+- **Eenzijdig en tweezijdig**: (`3.8/kant`)
+- **Eindproef**: (`1.1/eindproef`)
+- **Empirische en theoretische verdeling**: (`3.1/pdfmaken`, `3.1/empirisch`)
+- **Empirische verdeling**: (`3.1/empirisch`)
+- **Ensemble**: Veel voorspellingen die telkens een beetje anders vertrekken. Liggen ze dicht bij elkaar, dan mag je ze geloven. (`3.9/waarom`)
+- **EPSG-code**: Een nummer voor een coördinatenstelsel. EPSG:4326 is in graden, EPSG:31370 is Belgisch, in meters. (`2.10/graden`)
+- **ERD**: Een tekening van alle tabellen in een databank, en hoe ze samenhangen. (`1.8/erd`, `1.8/lezen`)
+- **errors="coerce"**: (`2.6/coerce`, `2.6/omgewisseld`)
+- **ETL**: Extract, transform, load: data ophalen, opkuisen en wegschrijven, meestal elke nacht. (`1.8/stroom`)
+- **Evaluatie en criteria**: (`1.9/rubric1`, `2.13/rubric2`, `3.10/rubric3`)
+- **Exponentiële verdeling**: (`3.1/familie`)
+- **Exponentiële verdeling**: (`3.1/poissonexp`, `3.1/familie`)
+- **False discovery rate**: (`3.8/veel`)
+- **Fisher, exacte toets van**: (`3.8/chi`, `3.7/toetsen`)
+- **Folium**: (`2.10/folium`)
+- **Foreign key (vreemde sleutel)**: (`1.8/sleutel`)
+- **Foutmarge (betrouwbaarheidsinterval)**: (`3.7/marge`, `3.6/boot`)
+- **Fraude opsporen**: (`3.4/fraude`)
+- **Functie**: (`2.1/functie`)
+- **Funnel chart (trechterdiagram)**: (`3.2/at-st`)
+- **Fysisch model**: Een model dat een proces beschrijft met gekende natuurwetten, bv. hoe snel gist suiker omzet bij een bepaalde temperatuur. Werkt met weinig data en kan ook buiten de gemeten omstandigheden rekenen. (`1.5/fysisch`)
+- **Gantt (planning)**: (`3.2/at-td`)
+- **GDPR en privacy**: De Europese privacywet. Gegevens over herkenbare personen mag je enkel gebruiken als je daar een geldige reden voor hebt. (`2.8/mag`)
+- **Geen geheugen (memoryless)**: (`3.1/poissonexp`)
+- **Gemiddelde of mediaan**: (`3.5/typisch`, `3.4/gemiddelde`, `3.5/loon`)
+- **Gemiddelde, getrimd en gewogen**: (`3.5/typisch`)
+- **Geocoderen (adres naar coördinaten)**: (`2.6/latlon`, `2.6/wereldkaart`, `2.6/mislukt`)
+- **GeoDataFrame**: (`2.10/straal`)
+- **Gestapelde grafiek**: (`3.2/stapel`)
+- **Gestapelde lijnen**: (`3.2/stapel`)
+- **Gewogen gemiddelde**: (`2.5/gewicht`, `2.5/gemgem`)
+- **Git**: Een systeem voor versiebeheer: het houdt elke versie van je bestanden bij. Basiscommando's: `init`, `add`, `commit`, `push`, `pull`. (`1.4/claude-en-github-zijn-het-geheugen`, `1.4/git-bewaart-elke-versie-van-je-pro`, `1.4/git-is-de-undo-knop-van-een-agent`)
+- **glob (patronen voor bestanden)**: (`2.2/os`)
+- **Gokkersfout**: (`3.5/lln`)
+- **Gradient descent**: (`3.7/lijn`)
+- **Granulariteit**: Hoe fijn één rij in je data is: per meting, per lot, per dag, per maand. Hoe granulairder, hoe meer je zelf kan uitrekenen, en hoe meer werk. (`1.7/overzicht`, `2.4/eerst`)
+- **Headers en body**: (`2.7/pakje`)
+- **Heatmap lezen**: (`2.5/gewicht`, `2.5/start`)
+- **Heatmap**: (`3.6/week`, `3.4/gatenkaart`)
+- **Hexbinkaart**: (`3.3/at-kt`)
+- **Histogram**: Balkjes die tellen hoeveel waarden er in elk vakje vallen. (`3.1/maak`, `3.1/breedte`, `3.2/at-vd`)
+- **Histogram**: Balkjes die tellen hoeveel waarden er in elk vakje vallen. (`3.4/histogram`, `3.1/breedte`)
+- **Hooks**: In Claude Code: commando's die automatisch draaien op vaste momenten in een sessie. (`1.4/een-hook-gebeurt-altijd-zonder-dat`)
+- **HTML**: (`2.8/html`, `2.8/inspecteren`)
+- **Huisstijl en vaste kleuren**: (`3.3/huisstijl`)
+- **Inflatie**: (`3.3/trucs`)
+- **Infrabel-treindata**: (`1.8/rit`, `1.8/echt`)
+- **Interactie**: (`3.8/anova`)
+- **Interkwartielafstand (IQR)**: De afstand tussen percentiel 25 en 75. De middelste helft van je data past erin. (`3.5/spreiding`, `3.4/lui`)
+- **Interviewen**: (`1.6/een-goed-interview-is-een-trechter`, `1.6/ai-maakt-een-eerste-interviewgids`, `1.6/vraag-de-planner-wat-ze-deed-niet`)
+- **Invullen van gaten**: (`3.4/wanneer`, `3.4/raad`)
+- **Isolation forest**: (`3.4/isolatie`)
+- **JOIN**: Twee tabellen naast elkaar leggen op een gemeenschappelijke kolom. (`1.8/kwijt`, `2.5/koppel`)
+- **JOIN: inner, left, right, full**: (`1.8/joins`, `1.8/kwijt`)
+- **json schrijven (indent)**: (`2.2/jsonuit`)
+- **JSON**: Een tekstbestand met namen en waarden, ook in elkaar genest. Zo praten programma's met elkaar. (`2.2/json`)
+- **JSON**: Een tekstbestand met namen en waarden, ook in elkaar genest. Zo praten programma's met elkaar. (`2.7/antwoord`, `2.2/json`, `2.2/jsongrens`)
+- **k-means**: Verdeelt punten in k groepen, zodat elk punt dicht bij het midden van zijn groep ligt. (`1.7/kmeans-2d`, `1.7/kmeans`)
+- **Kaarsen (candlestick)**: (`3.2/at-td`)
+- **Kampioen**: Een gebruiker die meebouwt en later de tool beheert, ontstaan uit een persoonlijke band. (`1.6/een-kampioen-ontstaat-uit-een-pers`)
+- **Kansdichtheid (PDF)**: (`3.1/pdfmaken`, `3.1/yassen`)
+- **Kansverdelingen, overzicht**: (`3.1/familie`)
+- **KDE (kernel density estimate)**: (`3.1/kde`)
+- **Klasse en object**: (`2.1/klasse`)
+- **Kleurenblindheid**: (`3.3/blind`)
+- **Kleurenschalen**: (`3.3/schaal`, `3.3/regenboog`)
+- **Knapsack**: Een OR-probleem met beslissing, doel en beperking, zoals zendingen in een wagen van 24 ton laden. (`1.5/or`)
+- **Kosten van een API**: (`2.7/kosten`)
+- **KPI**: Key performance indicator: het ene cijfer waarop je een beslissing neemt. (`1.3/einddoel`)
+- **Krimpen (shrinkage)**: (`3.9/mengen`)
+- **Lange staart**: Bijna alles is klein, en een paar waarden zijn enorm. Zoals bij inkomens. (`3.1/grootste`, `3.5/klok`, `3.5/clt4`)
+- **Leren en testen op andere data**: (`3.9/mengen`)
+- **Licentie en voorwaarden**: (`2.7/mag-api`)
+- **Lijndiagram**: (`3.2/lab`, `3.2/spaghetti`, `2.9/bouw`)
+- **LLM-agents**: (`1.5/llm`, `1.4/een-agent-herhaalt-vier-stappen-to`)
+- **loc en iloc**: (`2.4/kies`, `2.4/grens`)
+- **Logaritmische schaal bij verdelingen**: (`3.1/familie`, `3.1/logas`)
+- **Logaritmische schaal**: (`3.1/logas`)
+- **Lognormale verdeling**: (`3.1/familie`)
+- **Lorenzcurve**: (`3.1/tachtig`)
+- **Loting (randomisatie)**: (`3.8/loting`, `3.8/scheef`)
+- **Machine learning, wanneer?**: (`1.5/niet-elk`, `1.5/buiten`)
+- **MAE en RMSE**: Het gemiddelde van alle fouten, zonder minteken. "We zitten er gemiddeld zoveel naast." (`3.9/maat`, `3.9/foutvraag`)
+- **MAE, RMSE en MAPE**: (`3.7/lijn`)
+- **Marge op een antwoord**: (`2.12/vb-zeker`)
+- **Markdown**: (`2.2/md1`, `2.2/md2`, `2.2/md3`)
+- **Markov-keten**: (`3.5/iid`)
+- **Masker (boolean indexing)**: (`2.3/masker`)
+- **Matplotlib**: (`2.9/bouw`, `2.9/tijdlijn`)
+- **MAUP**: (`3.3/inzoom`)
+- **MCP**: Een vaste stekker waarmee een AI-agent aan een ander programma kan, zoals je mail of een databank. (`1.4/mcp-is-een-stekker-voor-externe-di`, `1.4/openstreetmap-mcp-zet-elke-crash-o`, `1.4/microsoft-365-mcp-jij-kiest-wat-de`)
+- **MCP-server**: (`2.7/mcp`)
+- **Mediaan**: Zet alles van klein naar groot. De mediaan is de middelste. Eén extreme waarde verandert ze niet. (`3.5/typisch`, `2.3/stapel`)
+- **Meervoudig toetsen**: (`3.7/zoeken`, `3.7/dieet`, `3.8/paren`)
+- **Merge en join**: Twee tabellen naast elkaar leggen op een gemeenschappelijke kolom. (`2.5/koppel`, `2.5/veel`)
+- **Misleidende grafieken**: (`3.3/trucs`, `3.3/periode-k`, `3.2/assen2`)
+- **Module en package**: (`2.1/ladder`, `2.1/module`)
+- **Moet ik leren programmeren?**: (`1.3/programmeren`)
+- **MSR (Maximal Sustainable Rate)**: (`3.5/fabriek`)
+- **Multipolygon en geometrie**: (`1.7/vorm`, `1.7/gat`)
+- **NDA**: Een geheimhoudingscontract. Zonder toestemming mag je de data van een bedrijf niet delen, ook niet met AI. (`1.1/eindproef`)
+- **Netwerkgrafiek en grafen**: (`1.7/graaf`, `1.7/kampen`, `1.7/knippen`)
+- **Neuraal netwerk**: Lagen van eenvoudige rekensommen na elkaar. Door voorbeelden te zien, stelt het netwerk zijn eigen getallen bij. (`1.7/cnn`)
+- **Noemerprobleem**: Een aantal zegt weinig zonder "ten opzichte van wat?". Minder crashes betekent niet veiliger als je niet weet hoeveel vluchten er waren. (`1.3/letterlijk`, `1.3/algoritme`)
+- **Normale verdeling**: De klokvorm. Ze ontstaat als veel kleine, losse oorzaken bij elkaar optellen. (`3.1/familie`, `3.5/klok`, `3.5/naief`)
+- **Normaliseren van tabellen**: (`1.7/normaliseren`)
+- **Nulhypothese**: De saaie verklaring: er is geen verschil. Je probeert ze onderuit te halen met data. (`3.1/pwaarde`)
+- **Nulhypothese**: De saaie verklaring: er is geen verschil. Je probeert ze onderuit te halen met data. (`3.8/kant`, `3.7/hypo`)
+- **NULL**: Een leeg vakje: we weten het niet. Dat is iets anders dan nul. (`1.8/kwijt`)
+- **Nullijn van een grafiek**: (`3.2/nul`)
+- **OEE (Overall Equipment Effectiveness)**: (`3.5/oee`)
+- **Offering pattern**: In de luchthaven-case: het model dat voorspelt welk deel van de passagiers van een vlucht in elk blok van 10 minuten vóór vertrek aan de screening komt, per segment × gate-zone × vertrekuur, in een oude en een nieuwe versie. (`1.5/patroon`)
+- **Omgekeerde oorzaak**: (`3.7/koffie`)
+- **Onafhankelijk (i.i.d.)**: (`3.5/iid`)
+- **Ontbrekende waarden in pandas**: (`2.4/leeg`)
+- **Ontbrekende waarden**: (`3.4/soorten`, `3.4/waarom`)
+- **Operationele en analytische databank**: (`1.8/twee`)
+- **Operations research**: De beste keuze berekenen als er veel regels tegelijk gelden, zoals bij een uurrooster of een route. (`1.5/or`)
+- **os en pathlib**: (`2.2/os`)
+- **Outliers**: (`3.4/foutecht`, `3.4/lab`, `3.4/watnu`)
+- **Overfitting, train en test**: Code die automatisch nagaat of een stap doet wat hij moet doen. Een juist getal bewijst niet dat je methode juist is. (`3.7/voorspel`)
+- **p-waarde**: Stel dat er niets aan de hand is. Hoe vaak zie je dan toch een verschil dat minstens zo groot is? Dat is de p-waarde. (`3.1/pwaarde`, `3.1/toetsnorm`)
+- **P-waarde**: Stel dat er niets aan de hand is. Hoe vaak zie je dan toch een verschil dat minstens zo groot is? Dat is de p-waarde. (`3.8/pwaarde`, `3.7/schudden`)
+- **Parameter, return, docstring**: (`2.1/drie`)
+- **Parametrische verdeling**: (`3.1/pdfmaken`, `3.1/empirisch`)
+- **Paretoverdeling**: (`3.1/familie`)
+- **Parquet en andere formaten**: Een bestandsformaat voor grote tabellen. Veel kleiner dan csv, en het onthoudt het type van elke kolom. (`2.2/formaat`)
+- **Parquet**: Een bestandsformaat voor grote tabellen. Veel kleiner dan csv, en het onthoudt het type van elke kolom. (`1.7/families`)
+- **Parquet**: Een bestandsformaat voor grote tabellen. Veel kleiner dan csv, en het onthoudt het type van elke kolom. (`2.11/stappen`)
+- **Patroonherkenning**: Gelijkenissen zien en in categorieën indelen, bv. crash-oorzaken uit vrije tekst. De categorieën zijn een keuze die je vastlegt. (`1.3/patronen`)
+- **Peiling**: (`3.6/peiling`, `3.5/clt4`)
+- **Percentiel en kwantiel**: Percentiel 90 is de waarde waar 90% onder blijft. De mediaan is percentiel 50. Kwantiel is hetzelfde, geschreven als 0,9. (`3.5/cdf`, `3.1/qqmaken`)
+- **Permissions**: In Claude Code: wat de agent zelfstandig mag doen en waarvoor hij toestemming moet vragen. (`1.4/permissions-mag-moet-vragen-of-noo`, `1.4/elk-soort-agent-krijgt-andere-toel`, `1.4/een-agent-met-alle-toelatingen-is`)
+- **Permutatietoets (schudden)**: (`3.8/schudden`, `3.7/schudden`)
+- **pickle**: (`2.2/picklemaak`, `2.2/pickle`)
+- **Piekenkaart (spike map)**: (`3.3/at-kt`)
+- **Pitch**: Een korte, overtuigende presentatie van je voorstel, bv. voor een (fictief) directiecomité. (`1.9/dagen`, `1.9/vragen-jury`)
+- **Pixels**: (`1.7/pixels`)
+- **Plotly**: (`2.10/interactief`)
+- **Plotnine (ggplot2)**: (`2.9/plotnine`)
+- **Poissonverdeling**: (`3.1/familie`)
+- **Power en steekproefgrootte**: (`3.8/power`, `3.7/hypo`)
+- **Precision-recall curve**: (`3.9/prcurve`)
+- **Prijselasticiteit**: (`3.1/empirisch`)
+- **Primaire sleutel**: De kolom die elke rij uniek maakt, zoals een rijksregisternummer. Twee rijen hebben nooit dezelfde. (`1.8/sleutel`)
+- **Probleemboom**: Een tekening met het kernprobleem als stam, de oorzaken als wortels (in lagen) en de gevolgen als kruin. Er staan geen oplossingen in. (`1.5/boom`, `1.5/zelf-boom`)
+- **Procent of aantal**: (`3.6/procent`)
+- **Projectie (Mercator, Equal Earth)**: (`3.3/vlakken`)
+- **Prompts, lui en beter**: (`3.4/prompt1`, `3.5/prompt`, `3.6/prompt`)
+- **Puntenkaart (dot map)**: (`3.3/at-kt`)
+- **pytest**: Een Python-tool om automatische tests te draaien. Groene tests zijn geen bewijs dat alles klopt: vraag altijd "wat test dit niet?". (`2.11/testvak`, `2.11/vangt`)
+- **QQ-plot**: (`3.1/qqplot`, `3.5/klok`)
+- **Radar**: (`3.2/at-vg`)
+- **Recall en precision**: Van alle echte gevallen: hoeveel vond je er? (`3.9/sneeuw`)
+- **Recursie**: (`2.2/jsongrens`)
+- **Regex (reguliere expressie)**: (`2.6/zoek-tekst`)
+- **Regex uitproberen**: (`2.8/regex`)
+- **Regex**: (`2.8/regex`, `2.6/zoek-tekst`)
+- **Regressie naar het gemiddelde**: (`3.6/traject`, `3.8/vloek`)
+- **Regressie, lineaire**: (`3.7/lijn`, `3.7/trap`)
+- **Reguliere expressie (regex)**: (`2.6/zoek-tekst`, `2.6/winter`)
+- **Relatief en absoluut risico**: (`3.6/vlees`)
+- **Relationeel model**: (`1.8/sleutel`)
+- **Repository**: Een map waarvan git elke versie bijhoudt. (`1.4/claude-en-github-zijn-het-geheugen`)
+- **Resample en rolling**: (`2.6/rollen`, `2.6/nul`)
+- **resample**: (`2.6/vakken`, `2.6/rollen`, `2.6/nul`)
+- **Risico-index (delen door de noemer)**: (`2.12/vb-reken`)
+- **robots.txt**: (`2.8/robots`)
+- **ROC-curve**: Toont voor elke grens hoeveel je vindt, tegenover hoeveel vals alarm je geeft. (`3.9/prcurve`)
+- **rolling (schuivend venster)**: (`2.6/vakken`, `2.6/rollen`)
+- **Ruisonderdrukking (Teams)**: (`1.7/stemmen`, `1.7/scheiden`)
+- **Sample ratio mismatch**: (`3.8/scheef`)
+- **Sankey**: (`3.2/at-st`)
+- **Scatter plot**: (`3.2/at-sh`, `3.2/lab`)
+- **Seaborn**: (`2.9/seaborn`)
+- **SELECT**: (`1.8/lezen`, `1.8/proberen`)
+- **Semantische laag**: (`1.8/semlaag`, `1.8/stand`)
+- **Series, DataFrame en index**: (`2.4/namen`, `2.4/delen`)
+- **Session state**: (`2.11/overleven`, `2.11/rerun`)
+- **Shapiro-test**: (`3.1/toetsnorm`)
+- **Shift function (verschil per plaats)**: (`3.1/vergelijken`)
+- **Shift+Tab**: (`1.4/shift-tab-hoeveel-vrijheid-geef-je`)
+- **Significant, wat het wel en niet zegt**: (`3.8/praktisch`, `3.8/zeggen`)
+- **Simulatie**: De computer speelt duizenden keren na wat er kan gebeuren, en jij telt. (`1.5/simulatie`, `1.5/simulatie`)
+- **Simulatie**: De computer speelt duizenden keren na wat er kan gebeuren, en jij telt. (`3.5/iid`, `3.5/belofte`)
+- **Simuleren met numpy**: (`2.3/wislijst`)
+- **Skills voor Claude Code**: (`1.4/een-skill-meer-dan-een-prompt-lich`, `1.4/laat-de-ai-een-skill-maken-van-wat`)
+- **Small multiples**: (`3.2/spaghetti`, `2.9/samen-g`)
+- **Solver**: Een programma dat uit miljoenen mogelijke planningen de beste zoekt, binnen de regels die jij oplegt. (`1.5/or`)
+- **Spec schrijven voor AI**: (`1.3/vijf`, `1.3/spec`, `1.3/vragen`)
+- **Spectrogram**: (`1.7/stemmen`, `1.7/omzetten`)
+- **Spectrum en FFT**: (`1.7/geluid`)
+- **SQL naast pandas**: (`2.4/sql`)
+- **SQL vanuit Python**: (`2.7/zelfde`)
+- **SQL**: De taal om vragen te stellen aan een databank. AI schrijft ze vlot, jij moet ze kunnen nalezen. (`1.8/lezen`)
+- **SQL-injectie**: (`2.7/veilig`)
+- **sqlite3**: (`2.7/sqlite`, `2.7/eigen-db`)
+- **Stacktrace**: De foutmelding van Python. Lees ze van onder naar boven. (`2.11/trace`)
+- **Stakeholderkaart**: (`1.6/jouw-team-is-ook-een-stakeholderka`, `1.6/geef-claude-je-stakeholderkaart-me`, `1.6/aan-de-slag-jouw-eigen-invloed-bel`)
+- **Standaardafwijking en MAD**: Zegt hoe ver de waarden gemiddeld van hun gemiddelde liggen. Klein: alles lijkt op elkaar. Groot: het schommelt. (`3.5/spreiding`)
+- **Standaardfout**: (`3.7/marge`)
+- **Statuscode**: (`2.7/status`)
+- **Steekproef**: (`3.6/digest`, `3.6/peiling`)
+- **SteerCo**: Vast overleg van beslissers dat het project bijstuurt. (`1.6/een-steerco-bestaat-omdat-niemand`)
+- **Stelsel oplossen (np.linalg.solve)**: (`2.3/stelsel`)
+- **Streamlit Community Cloud**: (`1.2/cloud`)
+- **Streamlit-bouwstenen**: (`1.2/blokken`)
+- **Stromenkaart (flow map)**: (`3.3/at-kt`)
+- **Stroomdiagram**: (`3.2/at-st`)
+- **Subagents**: (`1.4/een-taak-drie-rollen-elke-agent-do`, `1.4/zonder-coordinator-ben-jij-de-coor`, `2.11/slot`)
+- **Subplots**: (`2.9/samen-g`)
+- **t-toets**: (`3.8/ttoets`, `3.7/toetsen`)
+- **Taartdiagram**: (`3.2/oog`, `3.2/lab`)
+- **Te vroeg stoppen (peeking)**: (`3.8/stoppen`)
+- **Tegelkaart (tile grid map)**: (`3.3/vlakken`)
+- **Tekst labelen met een taalmodel**: (`2.6/lezen`, `2.6/winter-wedstrijd`)
+- **Tekstbestand lezen en schrijven**: (`2.2/tekst`, `2.2/modus`)
+- **Terminal**: Een venster waarin je commando's typt in plaats van te klikken. (`1.2/openmaken`, `1.2/minipc`)
+- **TF-IDF**: Een woord telt zwaarder als het vaak in deze tekst staat, en zelden in de andere. (`1.7/tfidf`, `1.7/kmeans`, `2.6/winter-tfidf`)
+- **Tijdreeksen**: (`2.6/rollen`, `2.6/nul`)
+- **TimTim**: Studiecoach-plugin voor Claude Code die uitlegt wat hij doet en de opleiding kent. (`1.2/eenprompt`)
+- **Token**: Een stukje tekst zoals een taalmodel het leest, vaak een deel van een woord. Je betaalt per token. (`2.2/md2`)
+- **transform**: (`2.5/vormen`)
+- **Treemap (boomkaart)**: (`3.2/at-sm`)
+- **Twee y-assen**: (`3.2/assen2`)
+- **Type 1 en type 2**: (`3.8/fouten`, `3.7/hypo`)
+- **Uitlijnen van beelden**: (`2.3/subtiel`)
+- **Uitzoomen en inzoomen (overview and detail)**: (`3.2/zoomuit`, `3.2/zoomtijd`, `3.2/zelfdegem`)
+- **Uniforme verdeling**: (`3.1/familie`)
+- **Unnamed: 0 (index mee in de csv)**: (`2.2/csvuit`)
+- **User-Agent en wachten**: (`2.8/beleefd`)
+- **UTF-8 en tekencodering**: (`1.7/codering`)
+- **Vectoriseren**: Een hele kolom in één keer berekenen, zonder lus. (`2.3/snel`, `2.3/race`)
+- **Verborgen oorzaak (confounder)**: (`3.7/wie`, `3.7/verborgen`, `3.7/eerlijk`)
+- **Verdediging zonder AI**: (`1.9/vragen-jury`, `2.13/no-ai`, `3.10/oefen3`)
+- **Verdelingen vergelijken**: (`3.1/vergelijken`)
+- **Vertekening (bias)**: (`3.6/digest`, `3.6/peiling`)
+- **Verwachte kost**: (`3.9/tent`)
+- **Vibe-coden**: Een app bouwen door in gewone taal te zeggen wat je wil, en AI de code te laten schrijven. (`1.1/meekijken`, `1.2/fotolokaal`)
+- **View en kopie**: (`2.3/venster`, `2.3/kijk`)
+- **Violin plot**: (`3.2/bouwstenen`, `3.2/at-vd`)
+- **Virtual environment**: (`1.2/watstaater`)
+- **Virtuele omgeving**: Een eigen doos met Python en pakketten voor één project, zodat projecten elkaar niet storen. (`1.2/watstaater`)
+- **Vloek van de winnaar**: (`3.8/vloek`)
+- **Voor en na vergelijken**: (`3.6/simpel`, `3.6/controle`)
+- **Voorspelbaarheid per weertype**: (`3.9/reeks`)
+- **Vrijheidsgraden**: (`3.8/vrijheid`, `3.5/spreiding`)
+- **Waarde van een voorspelling**: (`3.9/tent`, `1.1/br-gisten`)
+- **Warmtekaart of dichtheidskaart (density map)**: (`3.3/at-kt`)
+- **Watervaldiagram**: (`3.2/waterval`, `3.2/at-st`)
+- **Web scraping**: (`2.8/start`, `2.8/eerst`, `2.8/mag`)
+- **Weersvoorspelling**: (`3.9/start`, `3.9/almanak`, `3.9/tent`)
+- **Weibullverdeling**: (`3.1/familie`)
+- **Welke bibliotheek voor grafieken?**: (`2.10/keuzehulp`, `2.9/motoren`)
+- **Welke grafiek voor welk publiek?**: (`3.2/start`, `3.1/yassen`)
+- **Wet van de grote aantallen**: (`3.5/lln`)
+- **Wortelregel voor balkjes**: (`3.1/maak`, `3.1/breedte`)
+- **xlsxwriter**: (`2.2/excel`, `2.2/exceltool`, `2.2/excelprompt`)
+- **Z-score**: (`3.5/klok`, `3.4/lab`)
+- **Zip-bestanden (xlsx, docx)**: (`1.7/zip`)
+- **Zware staart**: (`3.1/grootste`, `3.1/logas`)
+- **Zwermplot (swarm)**: (`3.1/doosbouw`, `3.2/at-vd`)

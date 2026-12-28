@@ -23,7 +23,7 @@ Profiel van de cursist ($PROFIEL):
 $(cat "$PROFIEL")"
 else
   CONTEXT="$CONTEXT
-Er is nog GEEN profiel. Stel in je eerste antwoord kort voor om /timtim:profiel te typen (5 vragen, 2 minuten), zodat je je uitleg kan afstemmen. Ga tot dan uit van: niveau beginner, prompttips aan."
+Er is nog GEEN profiel. Stel in je eerste antwoord kort voor om /timtim:profiel te typen (6 vragen, 2 minuten), zodat je je uitleg kan afstemmen. Ga tot dan uit van: niveau beginner, prompttips aan."
 fi
 
 ENV="${CONDA_DEFAULT_ENV:-}"

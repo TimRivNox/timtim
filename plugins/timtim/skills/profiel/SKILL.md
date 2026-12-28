@@ -14,7 +14,7 @@ De TimTim-hook leest het bij de start van elke sessie, zodat je uitleg past bij 
 1. Bestaat het bestand al? Lees het, toon kort wat erin staat en vraag wat de cursist wil
    aanpassen. Stel dan enkel die vragen.
 2. Anders: leg in één zin uit waarom je dit vraagt ("zodat ik mijn uitleg op jou kan afstemmen;
-   je kan dit altijd aanpassen") en stel deze vijf vragen. Gebruik de vraagtool met
+   je kan dit altijd aanpassen") en stel deze zes vragen. Gebruik de vraagtool met
    keuzeopties als die beschikbaar is, anders gewoon genummerd in één bericht:
    1. **Programmeerervaring** — geen · een beetje (Excel-formules, wat scripts, een cursus) ·
       ik programmeer regelmatig · professioneel.
@@ -24,6 +24,8 @@ De TimTim-hook leest het bij de start van elke sessie, zodat je uitleg past bij 
    4. **Hoeveel uitleg wil je?** — veel (leg alles uit) · normaal · kort (enkel het nieuwe).
    5. **Wat wil je uit de opleiding halen?** — vrij antwoord, één zin (bv. "data-analyses voor
       mijn werk in de logistiek").
+   6. **Waar staat je cursusmap?** Het pad naar de map met `cursus.html`. Weet de cursist het niet,
+      zoek dan mee (Dropbox, Documenten, Downloads) of laat het leeg.
 3. Leid het niveau af:
    - geen/een beetje programmeerervaring → `beginner` (tenzij de cursist "kort" koos: dan
      `wat ervaring`)
@@ -31,7 +33,8 @@ De TimTim-hook leest het bij de start van elke sessie, zodat je uitleg past bij 
    - professioneel → `ervaren`
 4. Schrijf het bestand (maak de map `~/.claude/timtim/` aan als die niet bestaat). Leg vooraf
    uit dat Claude Code om toestemming kan vragen omdat het bestand buiten de projectmap staat.
-   Behoud `prompttips` als dat al in het profiel stond, anders `aan`.
+   Behoud `prompttips` als dat al in het profiel stond, anders `aan`. Behoud ook `mijncursus`, het pad
+   naar de persoonlijke versie van de cursus, als dat er al stond.
 
 ```markdown
 # TimTim-profiel
@@ -42,6 +45,7 @@ besturingssysteem: Windows
 uitleg: veel
 prompttips: aan
 leerdoel: <antwoord 5>
+cursusmap: <antwoord 6>
 bijgewerkt: <datum van vandaag>
 ```
 

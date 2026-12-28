@@ -17,10 +17,11 @@ Leg voor een beginner kort uit wat elke tool doet (één zin).
 |---|---|---|
 | conda-environment | `echo $CONDA_DEFAULT_ENV` (Bash) of `$env:CONDA_DEFAULT_ENV` (PowerShell) → moet `syntra-ds` zijn | de cursus-environment |
 | Python | `python --version` en `python -c "import sys; print(sys.executable)"` → pad moet `...\envs\syntra-ds\...` bevatten, Python 3.13 | code uitvoeren |
-| packages | `python -c "import streamlit, pandas, plotly; print(streamlit.__version__, pandas.__version__)"` | apps en analyses |
+| packages | `python -c "import streamlit, pandas, plotly, sklearn, geopandas, seaborn; print(streamlit.__version__, pandas.__version__)"` | apps en analyses |
 | git | `git --version`, `git config user.name`, `git config user.email` | versiebeheer |
 | GitHub CLI (optioneel) | `gh --version` | GitHub vanuit de terminal |
 | VS Code | `code --version` | editor |
+| cursusmap | staat `cursusmap:` in het profiel, en staat daar `cursus.html`? | de cursus lezen, scripts draaien |
 | Node.js | `node --version` (zit in syntra-ds) | MCP-servers met `npx` |
 
 ## Veelvoorkomende problemen en de oplossing (Windows eerst)
@@ -32,6 +33,11 @@ Leg voor een beginner kort uit wat elke tool doet (één zin).
   claude
   ```
   Claude Code erft de environment van de terminal waaruit je het start.
+- **`ModuleNotFoundError` voor sklearn, geopandas of seaborn** → een oudere versie van de environment.
+  Bijwerken, in de cursusmap:
+  ```
+  conda env update -n syntra-ds -f environment.yml
+  ```
 - **`syntra-ds` bestaat nog niet** (`conda env list` toont hem niet) → in de map met
   `environment.yml` van de opleiding:
   ```
